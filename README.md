@@ -19,7 +19,6 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 | `js/config.js` | **The only file you edit.** Sheet links, the `USE_LOCAL_SAMPLE` switch, form, portrait mode and avatar look. On GitHub it must say `USE_LOCAL_SAMPLE: false` (the copy in `portfolio-site.zip` does) |
 | `js/sheet.js` | Loads the sheet (live, or the saved copy for the preview), reads CSV, and small helpers |
 | `js/ui.js` | Adds the header, footer and phone menu to every page |
-| `js/background.js` | The animated candlestick skyline behind the Home page |
 | `js/home.js` | Fills the Home page from the sheet |
 | `js/projects.js` | Projects page: filter chips, search, sort, "Show more", shareable links like `projects.html?type=research&q=pharma` |
 | `js/project.js` | Detail page (`project.html?type=...&id=...`): facts, call block, link buttons, sections and "More work" |
@@ -44,7 +43,9 @@ Your nine published links are already in `js/config.js` (in `portfolio-site.zip`
 
 ## Colours and the light/dark switch
 
-The site has two themes: **dark** ("Ink and Steel": deep navy with a steel-blue accent) and **light** ("Paper": soft white with a deep blue accent). The sun/moon button in the header switches between them on every page, and the visitor's choice is remembered on their device. Visitors who never press it get the theme their phone or computer is set to.
+The site uses the "Authority navy and amber" palette in two themes: **dark** (dark slate-navy page, amber buttons, links and rules) and **light** (near-white page, slate-navy text, deep amber buttons, links and rules). The sun/moon button in the header switches between them on every page, and the visitor's choice is remembered on their device. Visitors who never press it get the theme their phone or computer is set to.
+
+Headings use the serif font Source Serif 4; body text stays Manrope. A muted gold (`--gold`) is used only for the short rule under section titles and the underline on the current menu tab. The Home banner has a faint ledger grid behind it (`--grid`).
 
 Green, amber and red are only used for Buy, Hold and Sell. To change a colour, edit the values at the top of `css/styles.css` (the dark theme first, then the light theme, which is listed twice with the same values).
 
@@ -72,7 +73,7 @@ The logo is ₹S on a rounded square in the accent colour. The letters are outli
 - **Header:** drawn in code in `js/ui.js` (`LOGO`), using the theme colours, so it switches with the light/dark button.
 - **Files in `assets/`:** `favicon.svg` (browser tab; follows the visitor's light/dark setting), `favicon.ico` (16 and 32 px, older browsers), `apple-touch-icon.png` (iPhone home screen), `icon-192.png` and `icon-512.png` (Android and the web manifest; also good as a LinkedIn or Substack profile picture), `og-image.png` (the picture shown when your link is shared), `site.webmanifest`.
 - **Every page's `<head>`** links these files.
-- **⚠ Do this once you know your site address:** link previews (LinkedIn, WhatsApp, X) need the full address of the share picture. In each page's `<head>`, change `content="assets/og-image.png"` to `content="https://<your-address>/assets/og-image.png"`, for example `https://<username>.github.io/portfolio/assets/og-image.png`.
+- **Link previews:** every page's `<head>` points `og:image` at the full address `https://26-rahulsaxena.github.io/Portfolio/assets/og-image.png`, so LinkedIn, WhatsApp and X show the share picture. If the site address ever changes, update that address on every page.
 
 ## How loading works
 
@@ -94,7 +95,7 @@ The logo is ₹S on a rounded square in the accent colour. The letters are outli
 | Current Focus | About > More about me |
 | Stat 1, Stat 2, Stat 3 | A quiet row of numbers on Home (under the buttons) and About. Write them as `12,000+ \| Combined following`: the number, a `\|`, then the label. Without a `\|` the whole value is shown as the number. Blank ones hide |
 
-Your portrait comes from `HEAD_TURN.photo` in `js/config.js`, not from the sheet. Projects need no picture or role; Articles open straight on Substack (or whatever `Platform` says).
+Your portrait comes from `HEAD_TURN.photo` in `js/config.js`, not from the sheet. Projects need no picture or role, but you can add an optional `Image Link` column to the Projects or Research tab (a Drive link shared as "Anyone with the link"): that picture then shows at the top of the item's page; Articles open straight on Substack (or whatever `Platform` says).
 
 ## Rules the site follows
 

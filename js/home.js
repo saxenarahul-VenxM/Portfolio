@@ -11,11 +11,18 @@
 
   // Sheet values replace the wording already in the page, only where they differ (so nothing flashes).
   function setText(el, value) { if (value && el.textContent !== value) el.textContent = value; }
+  // Headline parts written "A | B | C" in the sheet are shown with a clear "·" between them (css: .tagline .cred).
+  function setTagline(el, value) {
+    if (!value) return;
+    var html = value.split('|').map(function (p) { return p.trim(); }).filter(Boolean)
+      .map(function (p) { return '<span class="cred">' + esc(p) + '</span>'; }).join('');
+    if (el.innerHTML !== html) el.innerHTML = html;
+  }
   function renderIdentity(a) {
     if (a.Name && a.Name !== $('name-ghost').textContent) {
       $('name-sr').textContent = $('name-ghost').textContent = $('name-text').textContent = a.Name;
     }
-    setText($('tagline'), a.Headline);
+    setTagline($('tagline'), a.Headline);
     setText($('open-to'), a['Open To']);
     var stats = UI.stats(a); // Stat 1-3 from the About tab; the row hides when all are blank
     $('hero-stats').innerHTML = stats; $('hero-stats').hidden = !stats;

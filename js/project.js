@@ -66,7 +66,7 @@
     var buttons = item.tab === 'Research' ? button(r['Report Link'], 'Read report', true) + button(r['Model Link'], 'Open model')
       : item.tab === 'Projects' ? button(r.Link, 'Open project', true)
       : button(r.Link, 'Read on ' + (r.Platform || 'the web'), true) + button(r['PDF Link'], 'Download PDF');
-    var img = item.tab === 'Projects' ? S.imageUrl(r['Image Link']) : '';
+    var img = S.imageUrl(r['Image Link']); // optional "Image Link" column in any work tab: shown at the top of the page
     var sections = SECTIONS[item.tab].filter(function (s) { return r[s[0]]; }).map(function (s) {
       return '<section class="prose"><h2>' + s[1] + '</h2>' + paragraphs(r[s[0]]) + '</section>';
     }).join('');

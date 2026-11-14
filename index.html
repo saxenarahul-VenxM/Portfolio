@@ -13,19 +13,18 @@
 <link rel="icon" href="assets/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="assets/site.webmanifest">
-<meta name="theme-color" content="#0B111C">
-<!-- Link previews: replace with the full address once you know it, e.g. https://<you>.github.io/portfolio/assets/og-image.png -->
-<meta property="og:image" content="assets/og-image.png">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:image" content="https://26-rahulsaxena.github.io/Portfolio/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://docs.google.com" crossorigin> <!-- your sheet: connect early -->
 <link rel="preload" as="image" href="assets/me.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <main id="main" class="page" tabindex="-1">
   <section class="wrap hero" aria-labelledby="hero-name">
@@ -98,14 +97,14 @@
     </div>
   </section>
 
-  <!-- Disclaimer: the last section before the footer -->
+  <!-- Disclaimer: the last section before the footer. One line shows; the full text opens on click. -->
   <section class="wrap section" aria-labelledby="disclaimer-h">
-    <div class="panel disclaimer-box">
-      <h2 id="disclaimer-h" class="label">Disclaimer</h2>
-      <p><strong>This website is for academic and educational purposes only.</strong> The research reports, valuations, target prices and Buy, Hold or Sell calls shown here are learning exercises that show my analytical work. They are not investment advice, and they are not a recommendation to buy, sell or hold any security.</p>
+    <details class="panel disclaimer-box">
+      <summary><span id="disclaimer-h" class="label">Disclaimer</span> <strong>This website is for academic and educational purposes only.</strong> <span class="disc-more">Read the full disclaimer</span></summary>
+      <p>The research reports, valuations, target prices and Buy, Hold or Sell calls shown here are learning exercises that show my analytical work. They are not investment advice, and they are not a recommendation to buy, sell or hold any security.</p>
       <p>The analysis reflects information available when it was written. It may contain errors and is not updated, and past performance does not guarantee future results. Please do your own research or speak to a registered investment adviser before making any investment decision. I accept no responsibility for any loss arising from the use of this material.</p>
       <p>Views expressed are my own and do not represent any employer or institution.</p>
-    </div>
+    </details>
   </section>
 </main>
 
@@ -113,7 +112,6 @@
 <script src="data/sample-data.js"></script>
 <script src="js/sheet.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/background.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>

@@ -4,21 +4,23 @@
    research ticker, latest work, about teaser, footer.
    ========================================================== */
 :root {
-  /* Dark theme "Ink and Steel" (the default) */
-  --page: #0B111C;          /* page background */
-  --surface: #121A28;       /* panels and cards */
-  --border: #253247;
-  --divider: #1A2333;
-  --text: #E6EBF2;
-  --text-2: #B6C0D0;        /* secondary text */
-  --muted: #8D99AD;         /* labels, hints */
-  --accent: #7EA8E6;        /* steel blue: buttons, links, highlights */
-  --accent-hover: #9DBDEE;
-  --on-accent: #0B111C;     /* text on accent buttons */
+  /* Palette "Authority navy and amber". Dark theme first (used when the visitor's device is dark) */
+  --page: #0F172A;          /* page background: dark slate navy */
+  --surface: #1E293B;       /* panels and cards */
+  --border: #334155;
+  --divider: #1E293B;
+  --text: #F1F5F9;
+  --text-2: #CBD5E1;        /* secondary text */
+  --muted: #94A3B8;         /* labels, hints */
+  --accent: #E0A04A;        /* amber: buttons, links, highlights */
+  --accent-hover: #ECB76A;
+  --on-accent: #0F172A;     /* text on accent buttons */
   /* market calls only */
   --buy: #4FE3A0;
-  --hold: #F2C25B;
+  --hold: #FACC15;          /* clear yellow, so it never looks like the amber buttons */
   --sell: #FF8A8A;
+  --gold: #E0A04A;          /* thin rules under headings and the current menu tab only */
+  --grid: rgba(255, 255, 255, 0.035); /* faint ledger grid behind the Home banner */
   /* see-through "glass" and hover tints */
   --glass-bg: rgba(255, 255, 255, 0.045);
   --glass-hi: rgba(255, 255, 255, 0.10);
@@ -28,12 +30,10 @@
   --hover-strong: rgba(255, 255, 255, 0.10);
   /* glow around your cut-out photo */
   --photo-filter: drop-shadow(0 0 1px color-mix(in srgb, var(--accent) 35%, transparent)) drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 12%, transparent));
-  /* Home page candlestick background */
   --sc-backdrop: blur(28px) brightness(.55); /* blurred photo behind the slideshow */
-  --candle-a: #121B2A;
-  --candle-b: #172234;
 
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif; /* headings */
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --r-btn: 10px;
@@ -45,29 +45,31 @@
   color-scheme: dark;
 }
 
-/* Light theme "Paper". Used when the visitor picks light with the header button,
+/* Light theme: near-white, slate-navy text, deep amber buttons and rules. Used when the visitor picks light with the header button,
    or when their device is set to light and they have not picked. (Same values twice.) */
 :root[data-site-theme="light"] {
-  --page: #F4F6F9; --surface: #FFFFFF; --border: #D3DAE4; --divider: #E3E8EF;
-  --text: #0E1726; --text-2: #364256; --muted: #5A6679;
-  --accent: #1E4FA3; --accent-hover: #173F84; --on-accent: #FFFFFF;
-  --buy: #0B7A47; --hold: #8A5A00; --sell: #B42318;
+  --page: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --divider: #E2E8F0;
+  --text: #0F172A; --text-2: #334155; --muted: #475569;
+  --accent: #B45309; --accent-hover: #92400E; --on-accent: #FFFFFF;
+  --buy: #0B7A47; --hold: #7C6A00; --sell: #B42318;
+  --gold: #B45309; --grid: rgba(15, 23, 42, 0.05);
   --glass-bg: rgba(255, 255, 255, 0.82); --glass-hi: rgba(255, 255, 255, 0.9);
   --glass-ring: rgba(14, 23, 38, 0.16); --glass-ring-soft: rgba(14, 23, 38, 0.08);
   --hover: rgba(14, 23, 38, 0.05); --hover-strong: rgba(14, 23, 38, 0.07);
-  --candle-a: #E6EBF2; --candle-b: #DCE3EC; --sc-backdrop: blur(28px) brightness(1.15) saturate(.85); --photo-filter: drop-shadow(0 10px 24px rgba(14, 23, 38, 0.14));
+  --sc-backdrop: blur(28px) brightness(1.15) saturate(.85); --photo-filter: drop-shadow(0 10px 24px rgba(14, 23, 38, 0.14));
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-site-theme="dark"]) {
-    --page: #F4F6F9; --surface: #FFFFFF; --border: #D3DAE4; --divider: #E3E8EF;
-    --text: #0E1726; --text-2: #364256; --muted: #5A6679;
-    --accent: #1E4FA3; --accent-hover: #173F84; --on-accent: #FFFFFF;
-    --buy: #0B7A47; --hold: #8A5A00; --sell: #B42318;
+    --page: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --divider: #E2E8F0;
+    --text: #0F172A; --text-2: #334155; --muted: #475569;
+    --accent: #B45309; --accent-hover: #92400E; --on-accent: #FFFFFF;
+    --buy: #0B7A47; --hold: #7C6A00; --sell: #B42318;
+    --gold: #B45309; --grid: rgba(15, 23, 42, 0.05);
     --glass-bg: rgba(255, 255, 255, 0.82); --glass-hi: rgba(255, 255, 255, 0.9);
     --glass-ring: rgba(14, 23, 38, 0.16); --glass-ring-soft: rgba(14, 23, 38, 0.08);
     --hover: rgba(14, 23, 38, 0.05); --hover-strong: rgba(14, 23, 38, 0.07);
-    --candle-a: #E6EBF2; --candle-b: #DCE3EC; --sc-backdrop: blur(28px) brightness(1.15) saturate(.85); --photo-filter: drop-shadow(0 10px 24px rgba(14, 23, 38, 0.14));
+    --sc-backdrop: blur(28px) brightness(1.15) saturate(.85); --photo-filter: drop-shadow(0 10px 24px rgba(14, 23, 38, 0.14));
     color-scheme: light;
   }
 }
@@ -213,10 +215,21 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- footer ---------- */
 .site-footer { position: relative; z-index: 1; border-top: 1px solid var(--divider); margin-top: 72px; padding-block: 28px; }
-.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.footer-row p { color: var(--text-2); }
-.footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.footer-links a { color: var(--text-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+/* three columns: about, contact, pages; then a thin base line with the disclaimer and © */
+.footer-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; padding-block: 12px 28px; }
+.footer-brand { display: grid; gap: 6px; align-content: start; }
+.footer-brand .brand { justify-self: start; }
+.footer-brand p { color: var(--text-2); max-width: 36ch; }
+.footer-col { display: grid; gap: 6px; align-content: start; }
+.footer-col h2 { margin: 0; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-links a { color: var(--text-2); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 16px 0; border-top: 1px solid var(--divider); }
+.footer-base p { color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-brand { grid-column: 1 / -1; }
+}
 .footer-links a:hover { color: var(--accent); }
 
 /* ---------- cards ---------- */
@@ -262,8 +275,8 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 .stub p { color: var(--text-2); margin-bottom: 24px; }
 
 /* ---------- motion ---------- */
-@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.reveal.in { animation: fade-up .5s ease both; }
+@keyframes fade-up { from { transform: translateY(8px); } to { transform: none; } } /* a small slide only: cards are never shown faded */
+.reveal.in { animation: fade-up .3s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -273,7 +286,6 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ==========================================================
    HOME PAGE
    ========================================================== */
-#bg-canvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -806,7 +818,7 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sc-bg { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover; filter: var(--sc-backdrop); }
 .sc-open { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: zoom-in; display: grid; place-items: center; }
 .sc-open:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-.sc-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; position: relative; }
+.sc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* the whole photo always fits the box (letterboxed), never cropped */
 .sc-slide figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 28px 22px; display: grid; gap: 2px; pointer-events: none;
   background: linear-gradient(to top, var(--scrim), transparent); color: var(--on-scrim);
@@ -977,7 +989,12 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) { .skel, .skel-stat dt, .skel-stat dd { animation: none; } .loader { transition: none; } }
 
 /* Gallery larger view: buttons show only a sign (✕ ← →); screen readers still hear Close / Previous / Next */
-.btn-sign { min-width: 64px; min-height: 44px; padding: 0 20px; border-radius: 999px; justify-content: center; font-size: 18px; line-height: 1; } /* filled pill, like the Open buttons and the current tab */
+.btn-sign, .btn-sign.btn-gold { /* gallery viewer: Close, Previous, Next as small round outline buttons */
+  width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; justify-content: center;
+  font-size: 15px; line-height: 1; background: transparent; color: var(--text); border: 1px solid var(--border);
+}
+.btn-sign:hover, .btn-sign.btn-gold:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+@media (pointer: coarse) { .btn-sign { width: 44px; min-width: 44px; height: 44px; min-height: 44px; } } /* easy to tap on phones */
 
 /* Download CV: arrow drops into the tray, then a tick */
 .dl-icon { display: inline-grid; width: 18px; height: 18px; flex: none; }
@@ -1017,7 +1034,7 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
    The numbers that shape it live in js/about.js (scene timing) and here:
    --ab-scene (how long the scene lasts), --ab-sy (how tall the names are stretched).
    ========================================================== */
-.page-about { --ab-col: 44vw; --ab-scene: 260vh; --ab-sy: 3.2; --ab-glow: color-mix(in srgb, var(--accent) 28%, transparent); --ab-rim: color-mix(in srgb, var(--accent) 50%, transparent); }
+.page-about { --ab-col: 44vw; --ab-scene: 260vh; --ab-sy: 3.2; --ab-glow: color-mix(in srgb, var(--muted) 24%, transparent); --ab-rim: color-mix(in srgb, var(--text) 30%, transparent); } /* a neutral slate "studio light" behind the photo, not the amber accent */
 .ab-scene { position: relative; height: var(--ab-scene); margin-top: calc(-1 * var(--header-h)); } /* starts under the see-through header */
 .ab-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .ab-name {
@@ -1120,3 +1137,126 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
   .ab-sections { margin-left: 0; padding-left: var(--gutter); }
   .ab-head:not(.typed) .ab-sub, .ab-head:not(.typed) .pills { opacity: 1; transform: none; }
 }
+
+/* ==========================================================
+   FINANCE LOOK
+   Serif headings, thin gold rules, a faint ledger grid behind the Home banner,
+   quiet text links on cards, and research cards laid out like a report cover.
+   ========================================================== */
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
+.ab-name { font-family: var(--font); } /* the big stretched names on About keep their original letters */
+.card h3 { font-size: 20px; line-height: 1.25; }
+.featured-list .card h3 { font-size: 19px; }
+
+/* a short gold rule under section and page titles */
+.section-head h2::after, .page-head h1::after {
+  content: ''; display: block; width: 48px; height: 2px; margin-top: 12px; background: var(--gold);
+}
+
+/* menu: the current tab gets a gold underline that slides between tabs, instead of a filled pill */
+.nav-pill {
+  top: auto; bottom: 5px; height: 2px; border-radius: 2px; background: none;
+  background: linear-gradient(var(--gold), var(--gold)) center / calc(100% - 30px) 100% no-repeat;
+}
+.nav a[aria-current="page"], .nav-pill ~ a[aria-current="page"], .nav-pill ~ a[aria-current="page"]:hover { background: none; color: var(--text); }
+
+/* Home banner: a faint ledger grid, full width, fading out towards the cards */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+}
+/* the headline's parts ("PGDM-FM … | Converting charts … | Building BIZaar") separated by a clear dot */
+.tagline .cred + .cred::before { content: '·'; margin: 0 .55em; color: var(--muted); }
+
+/* cards: the whole card is the link; the action is a quiet text link, not a filled button */
+.card .open {
+  min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--accent);
+  font-weight: 600; font-size: 14px; margin-top: auto; padding-top: 4px;
+}
+.card:hover .open, .card:focus-visible .open { filter: none; text-decoration: underline; }
+
+/* research cards: Buy/Hold/Sell badge, then target, current price and upside in a row */
+.rn-call {
+  font: 700 12px/1 var(--font); letter-spacing: .08em; padding: 5px 9px; border-radius: 6px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.card-meta .rn-call { margin-left: 10px; display: inline-block; white-space: nowrap; }
+.card-meta > .label:last-child { white-space: nowrap; } /* date and badge stay on one line */
+.rn-figs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 4px 0;
+  border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);
+}
+.rn-figs div { display: grid; gap: 2px; padding: 10px 0; min-width: 0; }
+.rn-figs div + div { padding-left: 12px; border-left: 1px solid var(--divider); }
+.rn-figs dt { font-size: 12px; color: var(--muted); }
+.rn-figs dd { margin: 0; font: 500 17px/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); overflow-wrap: anywhere; }
+.rn-figs dd.buy { color: var(--buy); } .rn-figs dd.hold { color: var(--hold); } .rn-figs dd.sell { color: var(--sell); }
+
+/* Home: the photo is capped by the window height, so featured work shows on the first screen of a laptop */
+@media (min-width: 641px) {
+  .identity .portrait { width: min(clamp(200px, 26vw, 360px), calc((100svh - var(--header-h) - 260px) * 0.8)); }
+  .hero { padding-top: 20px; gap: 28px; }
+}
+
+/* Projects: the filter buttons, search and sort stay pinned under the header while you scroll (not on phones,
+   where they would take up too much of the screen) */
+@media (min-width: 641px) {
+  .filter-bar {
+    position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); z-index: 10; padding-block: 12px 2px;
+    background: color-mix(in srgb, var(--page) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--divider);
+  }
+  .filter-bar .result-line { margin: 10px 0 6px; }
+  #grid { margin-top: 20px; }
+}
+
+/* About: a small menu pinned at the top of the sections; the section you are reading is underlined in gold */
+.ab-toc {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); z-index: 10;
+  display: flex; gap: 4px 22px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; margin-bottom: 8px;
+  background: color-mix(in srgb, var(--page) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--divider);
+}
+.ab-toc::-webkit-scrollbar { display: none; }
+.ab-toc a {
+  flex: none; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none;
+  font-weight: 600; font-size: 14px; color: var(--text-2); box-shadow: inset 0 -2px 0 transparent; transition: color .18s ease, box-shadow .18s ease;
+}
+.ab-toc a:hover { color: var(--text); }
+.ab-toc a[aria-current="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+.ab-sections .about-section { scroll-margin-top: calc(var(--header-h) + 76px); } /* land below the header and this menu */
+
+/* Home disclaimer: one line, the full text opens on click (a <details> box) */
+.disclaimer-box summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; color: var(--text-2); font-size: 15px; }
+.disclaimer-box summary::-webkit-details-marker { display: none; }
+.disclaimer-box summary .label { flex: 0 0 100%; }
+.disc-more { color: var(--accent); font-weight: 600; }
+.disc-more::after { content: ' +'; }
+.disclaimer-box[open] .disc-more { display: none; }
+.disclaimer-box[open] summary { margin-bottom: 10px; }
+.disclaimer-box summary:hover .disc-more { text-decoration: underline; }
+.disclaimer-box p + p { margin-top: 10px; } /* <details> ignores grid gap in some browsers */
+
+/* Gallery slideshow on computers: as tall as the window allows (just under the header), so photos show large;
+   the photo still fits whole inside it */
+@media (min-width: 641px) {
+  .sc-stage { max-height: calc(100svh - var(--header-h) - 48px); min-height: 420px; }
+}
+
+/* ==========================================================
+   BUTTON SCALE: one set of sizes and shapes on every page
+   - actions (.btn, the About "Download CV"): 10px corners, 44px tall, 15px text, 20px sides
+   - compact (header buttons): 40px tall, 13.5px text, 16px sides
+   - filters and shortcut links (.chip, .pill): fully rounded, 44px tall, 15px text, 20px sides
+   - icon-only (gallery arrows, photo viewer): round, 40px; 44px on touch screens
+   All buttons use the same 600 text weight.
+   ========================================================== */
+.btn { font-weight: 600; }
+.pill, .chip { padding: 0 20px; }
+.pill-cv { border-radius: var(--r-btn); }
+.sc-arrow { width: 40px; height: 40px; }
+@media (pointer: coarse) { .sc-arrow { width: 44px; height: 44px; } }
+.sc-count, .sc-pause { min-height: 36px; display: inline-flex; align-items: center; }

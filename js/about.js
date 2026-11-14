@@ -131,7 +131,7 @@
   }
 
   /* ---------- Pills: jump to a section ---------- */
-  document.querySelector('.pills').addEventListener('click', function (e) {
+  function jump(e) {
     var pill = e.target.closest('[data-target]');
     if (!pill) return;
     var target = $(pill.dataset.target);
@@ -139,7 +139,26 @@
     e.preventDefault();
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     target.focus({ preventScroll: true }); // keyboard and screen-reader users land in the section too
-  });
+  }
+  document.querySelector('.pills').addEventListener('click', jump);
+
+  /* ---------- Section menu (pinned): only shown sections are listed; the one being read is marked ---------- */
+  var toc = $('ab-toc'), tocLinks = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  toc.addEventListener('click', jump);
+  function syncToc() { tocLinks.forEach(function (a) { a.hidden = $(a.dataset.target).hidden; }); }
+  syncToc(); // before the sheet arrives: only My story is shown
+  if ('IntersectionObserver' in window) {
+    // a section counts as "being read" when it crosses a line about a third of the way down the window
+    var tocIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (a) {
+          if (a.dataset.target === en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    tocLinks.forEach(function (a) { tocIO.observe($(a.dataset.target)); });
+  }
 
   // Hide a section and the pill that points to it.
   function hideSection(id) {
@@ -451,12 +470,14 @@
     renderSkills(d.Skills);
     renderCertificates(d.Certificates);
     renderTestimonials(d.Testimonials);
+    syncToc();
     UI.reveal();
   }, function (err) {
     console.warn(err);
     ['experience', 'education', 'skills'].forEach(hideSection);
     $('positioning').hidden = true; $('about-stats').hidden = true;
     $('bio').innerHTML = '<p class="panel notice">Content is loading slowly. Please refresh.</p>';
+    syncToc();
     UI.reveal();
   });
 })();

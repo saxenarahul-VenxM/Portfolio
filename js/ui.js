@@ -80,7 +80,17 @@
 
   var footer = document.createElement('footer');
   footer.className = 'site-footer';
-  footer.innerHTML = '<div class="wrap footer-row"><p>Happy to talk models, markets or roles.</p><div class="footer-links"></div></div>';
+  // Three columns (about, contact links from the About tab, the site's pages), then a base line with the disclaimer.
+  footer.innerHTML =
+    '<div class="wrap footer-grid">' +
+      '<div class="footer-brand"><a class="brand" href="index.html" aria-label="Rahul Saxena, home">' + LOGO +
+        '<span class="brand-name">Rahul Saxena</span></a><p>Happy to talk models, markets or roles.</p></div>' +
+      '<nav class="footer-col" aria-label="Contact"><h2 class="label">Contact</h2><div class="footer-links"></div></nav>' +
+      '<nav class="footer-col" aria-label="Pages"><h2 class="label">Pages</h2><div class="footer-links">' +
+        PAGES.map(function (p) { return '<a href="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</div></nav>' +
+    '</div>' +
+    '<div class="wrap footer-base"><p>Academic work, not investment advice.<span class="footer-updated" hidden></span></p>' +
+      '<p>© ' + new Date().getFullYear() + ' Rahul Saxena</p></div>';
   document.body.appendChild(footer);
 
   // Dark / light theme. The visitor's choice is remembered on this device; with no choice, the device setting is used.
@@ -98,7 +108,6 @@
     var dark = theme() === 'dark';
     themeBtn.setAttribute('aria-checked', String(dark)); // on = dark theme
     themeBtn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
-    document.dispatchEvent(new Event('themechange')); // lets the Home background redraw in the new colours
   }
   themeBtn.addEventListener('click', function () {
     var next = theme() === 'dark' ? 'light' : 'dark';
@@ -203,8 +212,12 @@
       ].filter(Boolean);
       footer.querySelector('.footer-links').innerHTML = items.map(function (i) {
         var ext = i[0].indexOf('http') === 0 ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return '<a href="' + Sheet.esc(i[0]) + '"' + ext + '>' + i[1] + '</a>';
+        return '<a href="' + Sheet.esc(i[0]) + '"' + ext + '>' + i[1] + (ext ? ' ↗' : '') + '</a>';
       }).join('');
+      // optional "Last Updated" row in the About tab (e.g. 2026-11-15)
+      var updated = Sheet.fmtDate(a['Last Updated']), upEl = footer.querySelector('.footer-updated');
+      upEl.textContent = updated ? ' · Last updated ' + updated : '';
+      upEl.hidden = !updated;
     }, function () { /* header and footer still work without the sheet */ }, true);
   }
 
@@ -231,23 +244,25 @@
 
   /* ---------- work cards (shared by Home, Projects and detail pages) ---------- */
 
-  // ₹Target  +Upside%  ▲ BUY, coloured by the recommendation.
+  // Research card figures, like a report cover: Target | CMP | Upside (the upside coloured by the call).
   function callRow(r) {
     var S = window.Sheet, esc = S.esc;
-    var c = S.call(r.Recommendation), tp = S.fmtINR(r['Target Price']), up = S.fmtPct(S.upside(r));
-    if (!c && !tp && !up) return '';
-    var cls = c ? c.cls : '';
-    return '<p class="call-row">' +
-      (tp ? '<span>' + esc(tp) + '</span>' : '') +
-      (up ? '<span class="' + cls + '">' + esc(up) + '</span>' : '') +
-      (c ? '<span class="call ' + cls + '"><span aria-hidden="true">' + c.icon + '</span> ' + c.word + '</span>' : '') +
-      '</p>';
+    var c = S.call(r.Recommendation), tp = S.fmtINR(r['Target Price']), cmp = S.fmtINR(r.CMP), up = S.fmtPct(S.upside(r));
+    if (!tp && !cmp && !up) return '';
+    function fig(label, value, cls) { return '<div><dt>' + label + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + (esc(value) || '–') + '</dd></div>'; }
+    return '<dl class="rn-figs">' + fig('Target', tp) + fig('CMP', cmp) + fig('Upside', up, c ? c.cls : '') + '</dl>';
+  }
+  // The ▲ BUY / ◆ HOLD / ▼ SELL badge in a research card's top row.
+  function callBadge(r) {
+    var c = window.Sheet.call(r.Recommendation);
+    return c ? '<span class="rn-call ' + c.cls + '"><span aria-hidden="true">' + c.icon + '</span> ' + c.word + '</span>' : '';
   }
 
   // extra: extra CSS classes (e.g. ' reveal'); showFeatured: add the gold FEATURED tag.
   function card(item, extra, showFeatured) {
     var S = window.Sheet, esc = S.esc, date = S.fmtDate(item.row.Date);
-    var right = (showFeatured && item.featured ? '<span class="feat-tag">Featured</span>' : '') + esc(date);
+    var right = (showFeatured && item.featured ? '<span class="feat-tag">Featured</span>' : '') + esc(date) +
+      (item.tab === 'Research' ? callBadge(item.row) : '');
     // Articles with a link open the article itself (e.g. on Substack) in a new tab.
     var ext = item.tab === 'Articles' && /^https?:/i.test(S.safeUrl(item.row.Link)) ? S.safeUrl(item.row.Link) : '';
     var open = ext ? 'Read on ' + esc(item.row.Platform || 'the web') + ' ↗' : 'Open →';
