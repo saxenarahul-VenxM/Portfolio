@@ -73,7 +73,7 @@ The logo is ₹S on a rounded square in the accent colour. The letters are outli
 - **Header:** drawn in code in `js/ui.js` (`LOGO`), using the theme colours, so it switches with the light/dark button.
 - **Files in `assets/`:** `favicon.svg` (browser tab; follows the visitor's light/dark setting), `favicon.ico` (16 and 32 px, older browsers), `apple-touch-icon.png` (iPhone home screen), `icon-192.png` and `icon-512.png` (Android and the web manifest; also good as a LinkedIn or Substack profile picture), `og-image.png` (the picture shown when your link is shared), `site.webmanifest`.
 - **Every page's `<head>`** links these files.
-- **Link previews:** every page's `<head>` points `og:image` at the full address `https://26-rahulsaxena.github.io/Portfolio/assets/og-image.png`, so LinkedIn, WhatsApp and X show the share picture. If the site address ever changes, update that address on every page.
+- **Link previews:** every page's `<head>` points `og:image` at the full address `https://saxenarahul-venxm.github.io/Portfolio/assets/og-image.png`, so LinkedIn, WhatsApp and X show the share picture. If the site address ever changes, update that address on every page.
 
 ## How loading works
 

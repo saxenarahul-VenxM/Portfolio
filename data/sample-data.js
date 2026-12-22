@@ -32,7 +32,7 @@ window.SAMPLE_DATA = {
    "Key Result": "Playable live web game with three modes (vs the AI, AI vs AI, and online against another manager), published and shareable from GitHub Pages.",
    "Lessons Learned": "Constraints make a simulation feel real: a ₹2 crore budget, one star per team, and humans and AI bidding on the same candidates. Changing the budget meant rescaling every cost and bid in the dataset so the numbers stayed consistent.",
    "Tools Used": "GitHub, Claude Code",
-   "Link": "https://26-rahulsaxena.github.io/Talent-auctionn/",
+   "Link": "https://saxenarahul-venxm.github.io/Talent-auctionn/",
    "Tags": "Game; Hiring; AI",
    "Show": "Yes",
    "Featured": "Yes",
