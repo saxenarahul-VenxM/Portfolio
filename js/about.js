@@ -219,11 +219,19 @@
     if (cv) document.querySelectorAll('.cv-link').forEach(function (el) {
       el.href = cv; el.target = '_blank'; el.rel = 'noopener noreferrer';
     });
+    // The CV itself, always visible in the CV block (Drive files only: Drive makes the picture)
+    var page = S.imageUrl(cv), box = $('cv-inline'), img = box.firstChild;
+    if (page !== cv && img.getAttribute('src') !== page) {
+      box.hidden = false;
+      img.onerror = function () { box.hidden = true; };
+      img.src = page;
+      box.onclick = function () { document.querySelector('.btn.cv-link').click(); };
+    }
 
-    // Headline numbers (Stat 1-3), and LinkedIn / Newsletter links beside the email
+    // Headline numbers (Stat 1-3), and LinkedIn / GitHub / Newsletter links beside the email
     var stats = UI.stats(a);
     $('about-stats').innerHTML = stats; $('about-stats').hidden = !stats;
-    [['pill-linkedin', a.LinkedIn], ['pill-newsletter', a['Newsletter Link']]].forEach(function (p) {
+    [['pill-linkedin', a.LinkedIn], ['pill-github', a.GitHub], ['pill-newsletter', a['Newsletter Link']]].forEach(function (p) {
       var u = S.safeUrl(p[1]);
       if (/^https?:/i.test(u)) { $(p[0]).href = u; $(p[0]).hidden = false; }
     });

@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 
 | File | What it does |
 |---|---|
-| `index.html` | Home page: headline with your newest item beside it, latest work by date, research-calls ticker, featured work, one section per kind of work (Research, Models, Dashboards, Articles, Other; empty kinds hide), About teaser, then a full disclaimer (academic work, not investment advice) above the footer |
+| `index.html` | Home page: headline with your newest item beside it, latest work by date, research-calls ticker, featured work, one section per kind of work (Research, Models, Articles, Dashboards, Other; empty kinds hide), About teaser, then a full disclaimer (academic work, not investment advice) above the footer |
 | `projects.html`, `project.html` | All work, and one page per item |
 | `about.html` | About page: opens with a scroll scene (your big name behind your photo; as you scroll, the photo docks to the left and the headline appears), then your story, experience, education, skills, certificates and testimonials on the right (one column on phones). See "About page scroll design" below |
 | `gallery.html` | Gallery page: a big photo slideshow at the top (slides from left to right every few seconds; left/right arrow buttons; pauses on hover and has a Pause button), then filters and photos and clips grouped by event (newest first), with a larger view and Previous/Next |
@@ -90,13 +90,13 @@ The logo is ₹S on a rounded square in the accent colour. The letters are outli
 |---|---|
 | Name, Headline | Top of Home. Write the headline as `Course \| Main line`: the course sits beside your name and the main line is the big heading (anything after a second `\|` is not shown). The large picture beside it is always your newest project, article or report by `Date` |
 | Positioning Statement, Bio | About > My story |
-| Email, LinkedIn, Newsletter Link | About (beside the greeting), Contact page and the footer. A blank one simply hides |
+| Email, LinkedIn, GitHub, Newsletter Link | About (beside the greeting), Contact page and the footer. A blank one simply hides |
 | Location, Availability, Open To | Home ("Open to") and About > My story |
-| Resume Link | Every **Download CV** button (a Google Drive link shared as "Anyone with the link") |
+| Resume Link | Every **Download CV** button (a Google Drive link shared as "Anyone with the link"). It opens a preview on the site with a Download button; a Word file is saved as a PDF |
 | Current Focus | About > More about me |
 | Stat 1, Stat 2, Stat 3 | A quiet row of numbers on About. Write them as `12,000+ \| Combined following`: the number, a `\|`, then the label. Without a `\|` the whole value is shown as the number. Blank ones hide |
 
-Your portrait comes from `HEAD_TURN.photo` in `js/config.js`, not from the sheet. Project and article pictures are automatic: every 15 minutes `.github/workflows/previews.yml` reads the sheet, takes each new `Link`'s own share picture (or a screenshot if it has none), and refreshes them all weekly. To choose a picture yourself, add an optional `Image Link` column (a Drive link shared as "Anyone with the link"); it wins over the automatic one. Articles open straight on Substack (or whatever `Platform` says).
+Your portrait comes from `HEAD_TURN.photo` in `js/config.js`, not from the sheet. Project and article pictures are automatic: every 15 minutes `.github/workflows/previews.yml` reads the sheet, takes each new `Link`'s own share picture (or a screenshot if it has none), and refreshes them all weekly. Substack refuses GitHub's servers, so article pictures come from the formula in `J2` of the Articles tab (`Image Link` column): leave the cells below it empty. In the Projects tab you can add an optional `Image Link` column (a Drive link shared as "Anyone with the link"); it wins over the automatic picture. Articles open straight on Substack (or whatever `Platform` says).
 
 ## Rules the site follows
 

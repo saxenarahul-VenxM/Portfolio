@@ -4,7 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var TYPES = [['all', 'All'], ['research', 'Research'], ['models', 'Models'],
-               ['dashboards', 'Dashboards'], ['articles', 'Articles'], ['other', 'Other']];
+               ['articles', 'Articles'], ['dashboards', 'Dashboards'], ['other', 'Other']];
   var SEARCH_FIELDS = ['Title', 'Company', 'Sector', 'Topic', 'Category', 'Tags',
                        'Tools Used', 'Summary', 'Valuation Method', 'Platform'];
   var PAGE_SIZE = 12;

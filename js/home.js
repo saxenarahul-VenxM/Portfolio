@@ -54,8 +54,8 @@
 
   // One section per kind of work, each with its three newest items and a link to the full filtered list.
   // Kinds with no items are left out.
-  var TYPE_SECTIONS = [['research', 'Research reports'], ['models', 'Models'], ['dashboards', 'Dashboards'],
-                       ['articles', 'Articles'], ['other', 'Other work']];
+  var TYPE_SECTIONS = [['research', 'Research reports'], ['models', 'Models'], ['articles', 'Articles'],
+                       ['dashboards', 'Dashboards'], ['other', 'Other work']];
   function renderByType(items) {
     $('by-type').innerHTML = TYPE_SECTIONS.map(function (t) {
       var list = items.filter(function (i) { return S.filterType(i) === t[0]; }).sort(S.byNewest);

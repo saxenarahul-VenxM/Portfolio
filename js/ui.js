@@ -68,15 +68,59 @@
   /* ---------- Download CV: a small arrow drops into a tray, then turns into a tick ---------- */
   var DL_ICON = '<span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="dl-arrow"><path d="M12 3v11"/><path d="M7.5 9.5 12 14l4.5-4.5"/></g>' +
     '<path class="dl-tray" d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/><path class="dl-tick" d="M7 12.5l3.2 3.2L17 9"/></svg></span>';
+  function playDownload(el) {
+    if (el.classList.contains('dl-go') || el.classList.contains('dl-done')) return;
+    el.classList.add('dl-go');
+    setTimeout(function () { el.classList.remove('dl-go'); el.classList.add('dl-done'); }, 900);
+    setTimeout(function () { el.classList.remove('dl-done'); }, 2600);
+  }
   document.querySelectorAll('.cv-btn, .cv-link').forEach(function (el) {
     el.insertAdjacentHTML('afterbegin', DL_ICON);
-    el.addEventListener('click', function () {
-      if (el.classList.contains('dl-go') || el.classList.contains('dl-done')) return;
-      el.classList.add('dl-go');
-      setTimeout(function () { el.classList.remove('dl-go'); el.classList.add('dl-done'); }, 900);
-      setTimeout(function () { el.classList.remove('dl-done'); }, 2600);
+    el.addEventListener('click', function (e) {
+      var id = (el.href.match(/drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]+)/) || [])[1];
+      if (!id || e.ctrlKey || e.metaKey || e.shiftKey) return; // not a Drive file, or "open in a new tab": the plain link works
+      e.preventDefault();
+      openCv(id, el.href);
     });
   });
+
+  // The CV opens in a preview first; its Download button saves it. Computers show the PDF itself; phones can't show
+  // a PDF inside a page, so they get Drive's picture of it.
+  // shortcut: that picture is page 1 only, change it if the CV grows past one page.
+  var cvBox;
+  function openCv(id, link) {
+    if (!cvBox) {
+      var pdf = navigator.pdfViewerEnabled;
+      cvBox = document.createElement('dialog');
+      cvBox.className = 'cv-box';
+      cvBox.setAttribute('aria-labelledby', 'cv-title');
+      cvBox.innerHTML = '<div class="lb-head"><h2 id="cv-title">Rahul Saxena · CV</h2><div class="cv-actions">' +
+        '<a class="btn btn-gold" download="Rahul Saxena CV.pdf">' + DL_ICON + 'Download</a>' +
+        '<button class="btn btn-sign" type="button" aria-label="Close">✕</button></div></div>' +
+        '<div class="cv-page"><p>Loading the preview… If it does not appear, <a target="_blank" rel="noopener noreferrer">open the CV in a new tab</a>.</p>' +
+        (pdf ? '<iframe title="CV preview"></iframe>' : '<img alt="Page 1 of the CV" referrerpolicy="no-referrer">') + '</div>';
+      document.body.appendChild(cvBox);
+      var save = cvBox.querySelector('.btn-gold');
+      save.href = 'https://drive.google.com/uc?export=download&id=' + id;
+      cvBox.querySelector('p a').href = link;
+      var view = cvBox.querySelector('iframe, .cv-page img');
+      view.onload = function () { var wait = cvBox.querySelector('.cv-page p'); if (wait) wait.remove(); };
+      view.onerror = function () { view.remove(); }; // the "open in a new tab" line stays
+      if (!pdf) view.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1600';
+      // Google turns a Word file into a PDF, which is shown and saved. If that fails (it is already a PDF), Drive shows and saves the file itself.
+      fetch('https://docs.google.com/document/d/' + id + '/export?format=pdf').then(function (r) {
+        if (!r.ok || !/pdf/.test(r.headers.get('content-type'))) throw 0;
+        return r.blob();
+      }).then(function (b) {
+        save.href = URL.createObjectURL(b);
+        if (pdf) view.src = save.href + '#toolbar=0&navpanes=0&view=FitH';
+      }).catch(function () { if (pdf) { view.onload(); view.src = 'https://drive.google.com/file/d/' + id + '/preview'; } }); // Drive has its own loading sign
+      save.addEventListener('click', function () { playDownload(save); });
+      cvBox.querySelector('button').addEventListener('click', function () { cvBox.close(); });
+      cvBox.addEventListener('click', function (e) { if (e.target === cvBox) cvBox.close(); }); // a click outside
+    }
+    cvBox.showModal();
+  }
 
   var footer = document.createElement('footer');
   footer.className = 'site-footer';
