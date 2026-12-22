@@ -1,0 +1,34 @@
+# Keeps the pictures on project and article cards in step with the Google Sheet, with nothing to do by hand.
+name: Previews from the sheet
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *' # every 15 minutes (GitHub may start it later when busy)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/**', 'js/config.js']
+permissions:
+  contents: write
+  pages: write
+concurrency: previews
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright-core@1
+      - run: node .github/previews.mjs
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p assets/previews
+          git add data/previews.js assets/previews
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update previews from the sheet'
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" # a push by this workflow does not rebuild the site by itself

@@ -266,9 +266,12 @@
     // Articles with a link open the article itself (e.g. on Substack) in a new tab.
     var ext = item.tab === 'Articles' && /^https?:/i.test(S.safeUrl(item.row.Link)) ? S.safeUrl(item.row.Link) : '';
     var open = ext ? 'Read on ' + esc(item.row.Platform || 'the web') + ' ↗' : 'Open →';
+    // Picture on top. The navy cover under it shows while the picture loads, or if there is none.
+    var shot = item.img || item.tab !== 'Research' ? '<span class="shot" aria-hidden="true"><span class="cover"><i>' + esc(item.label.split(' · ')[0]) + '</i><b>' +
+      esc(item.label.split(' · ')[1] || item.title) + '</b></span>' + (item.img ? '<img src="' + esc(item.img) + '" alt="" loading="lazy">' : '') + '</span>' : '';
     return '<a class="card glass' + (extra || '') + '" href="' + esc(ext || item.href) + '"' +
       (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-      '<div class="card-meta"><span class="label">' + esc(item.label) + '</span>' +
+      shot + '<div class="card-meta"><span class="label">' + esc(item.label) + '</span>' +
         (right ? '<span class="label">' + right + '</span>' : '') + '</div>' +
       '<h3>' + esc(item.title) + '</h3>' +
       (item.line ? '<p>' + esc(item.line) + '</p>' : '') +
@@ -288,17 +291,8 @@
     }).join('');
   }
 
-  // Typewriter: types `text` into `out` one letter every 38ms after `delay`, then removes the blinking cursor.
-  // With reduced motion the whole text appears at once.
-  function typewrite(out, cursor, text, delay) {
-    if (reduce) { out.textContent = text; cursor.remove(); return; }
-    var i = 0;
-    setTimeout(function step() {
-      out.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(step, 38);
-      else cursor.remove();
-    }, delay);
-  }
+  // A card picture that fails to load is removed, leaving its cover. (error events don't bubble, hence capture)
+  document.addEventListener('error', function (e) { if (e.target.matches && e.target.matches('.shot img')) e.target.remove(); }, true);
 
-  window.UI = { reveal: reveal, reduceMotion: reduce, card: card, callRow: callRow, typewrite: typewrite, stats: stats };
+  window.UI = { reveal: reveal, reduceMotion: reduce, card: card, callRow: callRow, stats: stats };
 })();

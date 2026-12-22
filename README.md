@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 
 | File | What it does |
 |---|---|
-| `index.html` | Home page: intro, featured work, research-calls ticker, latest work, one section per kind of work (Research, Models, Dashboards, Articles, Other; empty kinds hide), About teaser, then a full disclaimer (academic work, not investment advice) above the footer |
+| `index.html` | Home page: headline with your newest item beside it, latest work by date, research-calls ticker, featured work, one section per kind of work (Research, Models, Dashboards, Articles, Other; empty kinds hide), About teaser, then a full disclaimer (academic work, not investment advice) above the footer |
 | `projects.html`, `project.html` | All work, and one page per item |
 | `about.html` | About page: opens with a scroll scene (your big name behind your photo; as you scroll, the photo docks to the left and the headline appears), then your story, experience, education, skills, certificates and testimonials on the right (one column on phones). See "About page scroll design" below |
 | `gallery.html` | Gallery page: a big photo slideshow at the top (slides from left to right every few seconds; left/right arrow buttons; pauses on hover and has a Pause button), then filters and photos and clips grouped by event (newest first), with a larger view and Previous/Next |
@@ -28,6 +28,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 | `js/avatar.js` | Draws an illustrated avatar. Not used by any page at the moment (kept in case you want it back) |
 | `js/face.js` | The old "turn my head with the mouse" portrait. Not used by any page at the moment (kept in case you want it back) |
 | `data/sample-data.js` | A saved copy of your sheet, used only by the Claude preview (which cannot read Google). The live site ignores it |
+| `data/previews.js`, `assets/previews/` | The automatic card pictures. Written by GitHub (`.github/previews.mjs`), so don't edit them by hand |
 | `assets/me.webp`, `assets/me.png` | Your portrait, cut out with a transparent background (the `.png` is a backup for very old browsers) |
 
 ## Switch to your live Google Sheet
@@ -78,7 +79,7 @@ The logo is ₹S on a rounded square in the accent colour. The letters are outli
 ## How loading works
 
 - **Repeat visits are instant.** Each visitor's browser keeps the last copy of your sheet (per tab, in `localStorage`). Pages draw from that copy straight away, then quietly fetch the sheet in the background and redraw only if something changed, keeping the visitor's scroll position, filters and any open photo.
-- **First visits** show your name, headline, "Open to", buttons and photo at once (they are written into the pages), with soft grey placeholders where cards, numbers and photos will appear, so nothing jumps when they arrive.
+- **First visits** show your name, headline, "Open to" and buttons at once (they are written into the pages), with soft grey placeholders where cards, numbers and photos will appear, so nothing jumps when they arrive.
 - **The loader** (a large counting percentage) appears only if the sheet takes longer than about 0.4 s. It climbs while the sheet loads, finishes at 100% once the page has drawn, and fades. Visitors who turn off motion see a still "Loading…".
 - **If Google doesn't answer within 12 seconds**, the loader goes away and the page shows "Content is loading slowly. Please refresh." A visitor who has been before keeps seeing their saved copy instead.
 - If you rename or remove sheet columns, change `SAVE_VERSION` at the top of the loading section in `js/sheet.js` (for example `'v1'` to `'v2'`) so old saved copies are ignored.
@@ -87,19 +88,19 @@ The logo is ₹S on a rounded square in the accent colour. The letters are outli
 
 | Field | Where it shows |
 |---|---|
-| Name, Headline | Home hero and page titles |
+| Name, Headline | Top of Home. Write the headline as `Course \| Main line`: the course sits beside your name and the main line is the big heading (anything after a second `\|` is not shown). The large picture beside it is always your newest project, article or report by `Date` |
 | Positioning Statement, Bio | About > My story |
 | Email, LinkedIn, Newsletter Link | About (beside the greeting), Contact page and the footer. A blank one simply hides |
 | Location, Availability, Open To | Home ("Open to") and About > My story |
 | Resume Link | Every **Download CV** button (a Google Drive link shared as "Anyone with the link") |
 | Current Focus | About > More about me |
-| Stat 1, Stat 2, Stat 3 | A quiet row of numbers on Home (under the buttons) and About. Write them as `12,000+ \| Combined following`: the number, a `\|`, then the label. Without a `\|` the whole value is shown as the number. Blank ones hide |
+| Stat 1, Stat 2, Stat 3 | A quiet row of numbers on About. Write them as `12,000+ \| Combined following`: the number, a `\|`, then the label. Without a `\|` the whole value is shown as the number. Blank ones hide |
 
-Your portrait comes from `HEAD_TURN.photo` in `js/config.js`, not from the sheet. Projects need no picture or role, but you can add an optional `Image Link` column to the Projects or Research tab (a Drive link shared as "Anyone with the link"): that picture then shows at the top of the item's page; Articles open straight on Substack (or whatever `Platform` says).
+Your portrait comes from `HEAD_TURN.photo` in `js/config.js`, not from the sheet. Project and article pictures are automatic: every 15 minutes `.github/workflows/previews.yml` reads the sheet, takes each new `Link`'s own share picture (or a screenshot if it has none), and refreshes them all weekly. To choose a picture yourself, add an optional `Image Link` column (a Drive link shared as "Anyone with the link"); it wins over the automatic one. Articles open straight on Substack (or whatever `Platform` says).
 
 ## Rules the site follows
 
-- Only rows with `Show` = `Yes` appear. `Featured` = `Yes` puts an item in the Home highlights, ordered by `Rank` then newest. With fewer than three featured, the newest items fill the gaps.
+- Only rows with `Show` = `Yes` appear. Home is arranged by `Date`: the newest item is the large picture and the next three are **Latest work**. `Featured` = `Yes` puts an item in **Featured work** below them (ordered by `Rank`, then newest) once it is no longer among those four; the section hides when there is nothing to show.
 - Dates can be `2026-10-26` (best), `26/10/2026` or `Oct 26, 2026`. A date the site can't read is left out and that item sorts last.
 - If one tab can't be loaded, only its sections hide and a small note asks the visitor to refresh.
 - The research ticker appears once there are at least 5 Research rows with `Show` = `Yes`.

@@ -66,7 +66,11 @@
     var buttons = item.tab === 'Research' ? button(r['Report Link'], 'Read report', true) + button(r['Model Link'], 'Open model')
       : item.tab === 'Projects' ? button(r.Link, 'Open project', true)
       : button(r.Link, 'Read on ' + (r.Platform || 'the web'), true) + button(r['PDF Link'], 'Download PDF');
-    var img = S.imageUrl(r['Image Link']); // optional "Image Link" column in any work tab: shown at the top of the page
+    var url = /^https?:/i.test(S.safeUrl(r.Link)) ? S.safeUrl(r.Link) : '', pic = item.img && '<img src="' + esc(item.img) + '" alt="Preview of ' + esc(item.title) + '">';
+    // The picture sits in a browser window that opens the project; without a link it is a plain figure.
+    var preview = !pic ? '' : url
+      ? '<a class="detail-image win" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span class="win-bar" aria-hidden="true">' + esc(url.split('/')[2]) + '</span>' + pic + '</a>'
+      : '<figure class="detail-image">' + pic + '</figure>';
     var sections = SECTIONS[item.tab].filter(function (s) { return r[s[0]]; }).map(function (s) {
       return '<section class="prose"><h2>' + s[1] + '</h2>' + paragraphs(r[s[0]]) + '</section>';
     }).join('');
@@ -83,15 +87,14 @@
       '<div class="detail-body">' +
         '<aside class="panel facts" aria-label="Key facts">' + factsPanel(item) + '</aside>' +
         '<div class="detail-main">' +
-          (img ? '<figure class="detail-image"><img src="' + esc(img) + '" alt="' + esc(item.title) + '" loading="lazy"></figure>' : '') +
-          sections +
+          preview + sections +
           (tags ? '<section class="prose"><h2>Tags</h2><ul class="tags">' + tags + '</ul></section>' : '') +
         '</div>' +
       '</div>';
 
     // If the image link is broken, remove it instead of showing a broken image.
     var el = $('detail').querySelector('.detail-image img');
-    if (el) el.addEventListener('error', function () { el.closest('figure').remove(); });
+    if (el) el.addEventListener('error', function () { el.closest('.detail-image').remove(); });
 
     var summary = String(r.Summary || item.line || '').replace(/\s+/g, ' ').trim();
     if (summary.length > 150) summary = summary.slice(0, 147).trim() + '…';

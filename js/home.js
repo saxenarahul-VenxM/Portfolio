@@ -1,60 +1,25 @@
-/* Home page: identity, featured cards, research-calls ticker, latest work. */
+/* Home page: identity, newest item, featured cards, research-calls ticker, latest work. */
 (function () {
   var S = window.Sheet, esc = S.esc;
   var $ = function (id) { return document.getElementById(id); };
 
   var card = UI.card; // shared card markup lives in ui.js
 
-  // Shown straight away, before any data: the name in the page types itself out, and the photo from config.js loads.
-  UI.typewrite($('name-text'), $('name-cursor'), $('name-ghost').textContent, 400);
-  showPhoto();
-
   // Sheet values replace the wording already in the page, only where they differ (so nothing flashes).
   function setText(el, value) { if (value && el.textContent !== value) el.textContent = value; }
-  // Headline parts written "A | B | C" in the sheet are shown with a clear "·" between them (css: .tagline .cred).
-  function setTagline(el, value) {
-    if (!value) return;
-    var html = value.split('|').map(function (p) { return p.trim(); }).filter(Boolean)
-      .map(function (p) { return '<span class="cred">' + esc(p) + '</span>'; }).join('');
-    if (el.innerHTML !== html) el.innerHTML = html;
-  }
+  // Headline in the sheet: "Course | Main line": the course sits beside the name, the main line is the big heading.
   function renderIdentity(a) {
-    if (a.Name && a.Name !== $('name-ghost').textContent) {
-      $('name-sr').textContent = $('name-ghost').textContent = $('name-text').textContent = a.Name;
-    }
-    setTagline($('tagline'), a.Headline);
+    var parts = (a.Headline || '').split('|').map(function (p) { return p.trim(); }).filter(Boolean);
+    setText($('eyebrow'), [a.Name || 'Rahul Saxena'].concat(parts.length > 1 ? parts[0] : []).join(' · '));
+    setText($('hero-name'), parts[1] || parts[0]);
     setText($('open-to'), a['Open To']);
-    var stats = UI.stats(a); // Stat 1-3 from the About tab; the row hides when all are blank
-    $('hero-stats').innerHTML = stats; $('hero-stats').hidden = !stats;
-    if (cutFailed) sheetPhoto(a);
   }
 
-  // The cut-out photo set in config.js (HEAD_TURN.photo), shown without a box.
-  // If it is missing or fails, an old Photo Link from the sheet is used in the usual frame.
-  var cutFailed = false;
-  function showPhoto() {
-    var cut = S.safeUrl(((window.CONFIG || {}).HEAD_TURN || {}).photo);
-    if (!cut) { cutFailed = true; return; }
-    var tries = /\.webp$/i.test(cut) ? [cut, cut.replace(/\.webp$/i, '.png')] : [cut];
-    var photo = new Image();
-    photo.alt = 'Portrait of Rahul Saxena';
-    photo.className = 'portrait-cutout';
-    photo.fetchPriority = 'high';
-    photo.onload = function () {
-      $('portrait-silhouette').replaceWith(photo);
-      document.querySelector('.portrait').classList.add('is-cutout');
-    };
-    photo.onerror = function () { tries.shift(); if (tries.length) photo.src = tries[0]; else cutFailed = true; };
-    photo.src = tries[0];
-  }
-  function sheetPhoto(a) {
-    var src = S.imageUrl(a['Photo Link']);
-    if (!src || !$('portrait-silhouette')) return;
-    var img = new Image();
-    img.alt = 'Portrait of ' + (a.Name || 'Rahul Saxena');
-    img.width = 240; img.height = 300;
-    img.onload = function () { $('portrait-silhouette').replaceWith(img); };
-    img.src = src; // if it fails to load, the silhouette simply stays
+  // The newest item, as a large card whose picture sits in a browser window.
+  function renderNewest(item) {
+    $('hero-latest').innerHTML = item ? card(item, ' hero-card') : '';
+    var shot = $('hero-latest').querySelector('.shot'), url = item ? S.safeUrl(item.row.Link) : '';
+    if (shot && /^https?:/i.test(url)) shot.insertAdjacentHTML('beforebegin', '<span class="win-bar" aria-hidden="true">' + esc(url.split('/')[2]) + '</span>');
   }
 
   function tickerItems(calls, hidden) {
@@ -106,26 +71,23 @@
   S.watch(['Research', 'Projects', 'Articles', 'About'], function (d) {
     renderIdentity(S.aboutMap(d.About));
 
-    var items = S.workItems(d);
-    var featured = items.filter(function (i) { return i.featured; }).sort(S.byFeatured).slice(0, 3);
-    var others = items.filter(function (i) { return featured.indexOf(i) < 0; }).sort(S.byNewest);
-    var top = featured.concat(others.slice(0, 3 - featured.length));
+    var all = S.workItems(d).sort(S.byNewest), newest = all[0], latest = all.slice(1, 4);
+    renderNewest(newest);
+    // Latest work is strictly by Date. Featured then shows ticked items that are not already above it.
+    $('latest-list').innerHTML = latest.length ? latest.map(function (i) { return card(i); }).join('')
+      : newest ? '' : '<p class="panel notice">New work is being added. Please check back soon.</p>';
 
-    $('featured-list').innerHTML = top.length
-      ? top.map(function (i) { return card(i); }).join('')
-      : '<p class="panel notice">New work is being added. Please check back soon.</p>';
+    renderTicker(all);
 
-    renderTicker(items);
-
-    var latest = others.filter(function (i) { return top.indexOf(i) < 0; }).slice(0, 3);
-    $('latest-list').innerHTML = latest.map(function (i) { return card(i, ' reveal'); }).join('');
-    $('latest').hidden = !latest.length;
-    renderByType(items);
+    var featured = all.filter(function (i) { return i.featured && i !== newest && latest.indexOf(i) < 0; }).sort(S.byFeatured).slice(0, 3);
+    $('featured-list').innerHTML = featured.map(function (i) { return card(i, ' reveal'); }).join('');
+    $('featured').hidden = !featured.length;
+    renderByType(all);
     UI.reveal();
   }, function (err) {
     console.warn(err);
-    $('hero-stats').hidden = true;
-    $('featured-list').innerHTML = '<p class="panel notice">Content is loading slowly. Please refresh.</p>';
+    $('hero-latest').innerHTML = '';
+    $('latest-list').innerHTML = '<p class="panel notice">Content is loading slowly. Please refresh.</p>';
     UI.reveal();
   });
 })();

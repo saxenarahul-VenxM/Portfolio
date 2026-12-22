@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://docs.google.com" crossorigin> <!-- your sheet: connect early -->
-<link rel="preload" as="image" href="assets/me.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -29,42 +28,23 @@
 <main id="main" class="page" tabindex="-1">
   <section class="wrap hero" aria-labelledby="hero-name">
     <div class="identity">
-      <div class="id-top">
-        <figure class="portrait">
-          <svg id="portrait-silhouette" viewBox="0 0 240 300" role="img" aria-label="Photo placeholder">
-            <rect width="240" height="300" style="fill:var(--surface)"/>
-            <circle cx="120" cy="118" r="46" style="fill:var(--border)"/>
-            <path d="M34 300c4-64 40-102 86-102s82 38 86 102z" style="fill:var(--border)"/>
-          </svg>
-          <figcaption class="badge glass"><span aria-hidden="true">▲</span> OPEN TO WORK</figcaption>
-        </figure>
-        <div>
-          <p class="label">Hello, I'm</p>
-          <!-- The name types itself out (same effect as the About greeting); screen readers get it in one go -->
-          <h1 id="hero-name" class="name">
-            <span id="name-sr" class="sr-only">Rahul Saxena</span>
-            <span class="type-box" aria-hidden="true">
-              <span id="name-ghost" class="type-ghost">Rahul Saxena</span>
-              <span class="type-live"><span id="name-text"></span><span id="name-cursor" class="type-cursor"></span></span>
-            </span>
-          </h1>
-          <p id="tagline" class="tagline">PGDM (Finance) · Equity research, financial modelling and valuation</p>
+      <div>
+        <p id="eyebrow" class="eyebrow">Rahul Saxena · PGDM-FM (FIIB 2026-28)</p>
+        <h1 id="hero-name" class="headline">Converting charts into Investment Ideas</h1>
+        <p class="intro">Research, dashboards and articles on Indian companies and markets.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="projects.html">See my work</a>
+          <a class="btn btn-glass glass" href="about.html">Read my story</a>
         </div>
+        <p class="open-to">Open to <b id="open-to">Equity Research · Financial Analyst roles</b></p>
       </div>
-      <div class="panel open-to">
-        <p class="label">Open to</p>
-        <p id="open-to">Equity Research · Financial Analyst roles</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="projects.html">See my work</a>
-        <a class="btn btn-glass glass" href="about.html">Read my story</a>
-      </div>
-      <dl id="hero-stats" class="stats"><div class="stat skel-stat" aria-hidden="true"><dt>00,000+</dt><dd>Combined following</dd></div><div class="stat skel-stat" aria-hidden="true"><dt>0M+</dt><dd>Impressions at peak</dd></div><div class="stat skel-stat" aria-hidden="true"><dt>000+</dt><dd>Posts published</dd></div></dl>
+      <!-- The newest project, article or report, filled by js/home.js -->
+      <div id="hero-latest"><div class="card glass skel-card hero-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span></div></div>
     </div>
 
-    <div class="featured">
-      <h2>Featured work</h2>
-      <div id="featured-list" class="featured-list"><div class="card glass skel-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span><span class="skel w95"></span><span class="skel w60"></span></div><div class="card glass skel-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span><span class="skel w95"></span><span class="skel w60"></span></div><div class="card glass skel-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span><span class="skel w95"></span><span class="skel w60"></span></div></div>
+    <div class="newest">
+      <h2>Latest work</h2>
+      <div id="latest-list" class="newest-list"><div class="card glass skel-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span><span class="skel w95"></span><span class="skel w60"></span></div><div class="card glass skel-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span><span class="skel w95"></span><span class="skel w60"></span></div><div class="card glass skel-card" aria-hidden="true"><span class="skel w45"></span><span class="skel t w80"></span><span class="skel w95"></span><span class="skel w60"></span></div></div>
     </div>
   </section>
 
@@ -76,12 +56,12 @@
     </div>
   </section>
 
-  <section id="latest" class="wrap section" aria-labelledby="latest-title" hidden>
+  <section id="featured" class="wrap section" aria-labelledby="featured-title" hidden>
     <div class="section-head">
-      <h2 id="latest-title">Latest work</h2>
+      <h2 id="featured-title">Featured work</h2>
       <a class="text-link" href="projects.html">All projects →</a>
     </div>
-    <div id="latest-list" class="grid-3"></div>
+    <div id="featured-list" class="grid-3"></div>
   </section>
 
   <!-- One section per kind of work (Research, Models, Dashboards, Articles, Other), filled by js/home.js -->
@@ -110,6 +90,7 @@
 
 <script src="js/config.js"></script>
 <script src="data/sample-data.js"></script>
+<script src="data/previews.js"></script>
 <script src="js/sheet.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/home.js"></script>

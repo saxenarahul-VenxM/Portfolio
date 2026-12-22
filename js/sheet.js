@@ -263,6 +263,7 @@
           href: 'project.html?type=' + tab.toLowerCase() + '&id=' + encodeURIComponent(makeId(tab, title)),
           label: typeLabel(tab, r).filter(Boolean).join(' · '),
           line: r['Key Result'] || r.Summary || '',
+          img: imageUrl(r['Image Link']) || imageUrl(((window.PREVIEWS || {})[r.Link] || {}).img), // own picture, else the automatic one
           time: d ? d.getTime() : 0,
           featured: isYes(r.Featured),
           rank: num(r.Rank)
