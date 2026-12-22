@@ -40,6 +40,20 @@ async function shareImage(link, html) {
   return img.ok && /^image\//.test(img.headers.get('content-type') || '') ? url : '';
 }
 
+// Substack refuses article pages to GitHub's servers (403), so its public feed, which lists each article's picture, is the backup.
+let feeds = {};
+async function feedImage(link) {
+  const feed = new URL('/feed', link).href;
+  const xml = await (feeds[feed] ??= get(feed).then((r) => (r.ok ? r.text() : '')));
+  const item = xml.split('<item>').slice(1).find((i) => i.includes('<link>' + link.split(/[?#]/)[0] + '</link>'));
+  const src = item && item.match(/<enclosure[^>]+url="([^"]+)"/);
+  if (!src) return '';
+  const url = src[1].replace(/&amp;/g, '&'); // full size, up to 3 MB: ask Substack's image server for a card-sized copy
+  const small = 'https://substackcdn.com/image/fetch/w_1200,h_675,c_fill,f_jpg,q_auto:good,g_auto/' +
+    (url.includes('/image/fetch/') ? url.slice(url.lastIndexOf('/') + 1) : encodeURIComponent(url));
+  return (await get(small)).ok ? small : url;
+}
+
 // For pages a plain request can't read, or that have no share picture.
 let browser;
 async function fromBrowser(link) {
@@ -65,7 +79,7 @@ const all = await links();
 // Pictures are refreshed weekly; a link that gave none is tried again the next day.
 const due = all.filter((l) => !old[l] || age(old[l]) >= (old[l].img ? 7 : 1));
 const found = Object.fromEntries(await Promise.all(due.map(async (link) => {
-  try { return [link, await shareImage(link).catch(() => '') || await fromBrowser(link)]; }
+  try { return [link, await shareImage(link).catch(() => '') || await feedImage(link).catch(() => '') || await fromBrowser(link)]; }
   catch (e) { console.warn('No new picture for ' + link + ': ' + e.message.split('\n')[0]); return [link, '']; }
 })));
 if (browser) await (await browser).close();
