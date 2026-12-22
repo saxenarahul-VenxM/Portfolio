@@ -77,6 +77,6 @@ window.PREVIEWS = {
  },
  "https://rahulsaxena1104.substack.com/p/dr-lal-pathlabs-ltd-diagnostics-chain?r=4gb213&utm_campaign=post&utm_medium=web": {
   "img": "https://substackcdn.com/image/fetch/$s_!ZosB!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F114ee0e1-422b-4a70-9a34-daeb8e2623b7_420x300.png",
-  "at": "2026-12-10"
+  "at": "2026-12-22"
  }
 };
