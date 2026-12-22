@@ -96,11 +96,9 @@
   //   - at once with the saved copy (if this browser has one for every tab),
   //   - again only if the fresh sheet differs (isUpdate = true), so pages can keep scroll, filters and open views.
   // A tab that fails comes back with its saved copy, or empty (its section then hides) and is listed in `failed`.
-  // fail() runs only if nothing at all could be shown. background = true for the header/footer (no loader).
-  function watch(names, draw, fail, background) {
+  // fail() runs only if nothing at all could be shown.
+  function watch(names, draw, fail) {
     var shown = null;
-    var waiting = false;
-    function done(ok) { if (waiting) { waiting = false; emit('sheetready', { ok: ok }); } }
     function show(d, failed) {
       var key = JSON.stringify(names.map(function (n) { return d[n]; }));
       if (key === shown) return;
@@ -109,9 +107,7 @@
       d.failed = failed;
       if (failed.length) emit('sheetfailed', failed);
       draw(d, update);
-      done(true);
     }
-    if (!background) { waiting = true; emit('sheetwait'); }
 
     if (CONFIG.USE_LOCAL_SAMPLE) {
       var s = {}; names.forEach(function (n) { s[n] = sampleRows(n); });
@@ -136,7 +132,6 @@
       });
     })).then(function (lists) {
       if (names.length && failed.length === names.length && !names.some(function (n) { return saved[n]; })) {
-        done(false);
         if (fail) fail(new Error('No sheet tabs could be loaded'));
         return;
       }

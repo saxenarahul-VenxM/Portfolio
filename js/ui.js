@@ -182,63 +182,6 @@
   });
   window.addEventListener('resize', function () { if (innerWidth > 860 && !menu.hidden) setMenu(false); });
 
-  /* ---------- "Counting up" loader ----------
-     Shown only if a page's data takes longer than 0.4 s. It climbs smoothly towards 90% while the sheet loads,
-     runs to 100% once the page has drawn, holds for a moment and fades. It never goes backwards, stays at
-     least 0.6 s once shown, and disappears if loading fails (the page then shows its own quiet message). */
-  var loads = 0, loader = null, shownAt = 0, finishing = false, showTimer = 0, giveUp = 0;
-  var SHOW_AFTER = 400, MIN_SHOWN = 600, HOLD = 250, GIVE_UP = 13000;
-  document.addEventListener('sheetwait', function () {
-    if (loads++ === 0 && !loader) {
-      showTimer = setTimeout(showLoader, SHOW_AFTER);
-      giveUp = setTimeout(function () { hideLoader(); }, GIVE_UP); // never left spinning
-    }
-  });
-  document.addEventListener('sheetready', function (e) {
-    if (--loads > 0) return;
-    clearTimeout(showTimer);
-    if (!loader) { clearTimeout(giveUp); return; } // fast load: the loader never appeared
-    if (e.detail && e.detail.ok) finishLoader(); else hideLoader();
-  });
-  function showLoader() {
-    loader = document.createElement('div');
-    loader.className = 'loader';
-    loader.setAttribute('role', 'status');
-    loader.setAttribute('aria-live', 'polite');
-    loader.innerHTML = '<span class="sr-only">Loading</span>' + (reduce
-      ? '<span class="loader-num still" aria-hidden="true">Loading…</span>'
-      : '<span class="loader-num" aria-hidden="true"><span class="n">0</span><span class="pct">%</span></span>');
-    document.body.appendChild(loader);
-    shownAt = performance.now();
-    if (!reduce) requestAnimationFrame(tick);
-  }
-  var shown = 0, finishFrom = 0, finishAt = 0, finishDur = 0;
-  function tick(now) {
-    if (!loader) return;
-    var p;
-    if (!finishing) p = 90 * (1 - Math.exp(-(now - shownAt) / 1400)); // eases towards 90%
-    else {
-      var k = Math.min(1, (now - finishAt) / finishDur);
-      p = finishFrom + (100 - finishFrom) * (1 - Math.pow(1 - k, 3));
-    }
-    shown = Math.max(shown, Math.floor(p)); // never backwards
-    loader.querySelector('.n').textContent = shown;
-    if (finishing && shown >= 100) return setTimeout(hideLoader, HOLD);
-    requestAnimationFrame(tick);
-  }
-  function finishLoader() {
-    if (reduce) return setTimeout(hideLoader, Math.max(0, shownAt + MIN_SHOWN - performance.now()));
-    finishing = true; finishFrom = shown; finishAt = performance.now();
-    finishDur = Math.max(300, shownAt + MIN_SHOWN - HOLD - finishAt); // keeps it on screen at least MIN_SHOWN
-  }
-  function hideLoader() {
-    clearTimeout(showTimer); clearTimeout(giveUp);
-    var el = loader; loader = null;
-    if (!el) return;
-    el.classList.add('out');
-    setTimeout(function () { el.remove(); }, reduce ? 0 : 260);
-  }
-
   // CV button and footer links come from the About tab.
   if (window.Sheet) {
     Sheet.watch(['About'], function (d) {
@@ -262,7 +205,7 @@
       var updated = Sheet.fmtDate(a['Last Updated']), upEl = footer.querySelector('.footer-updated');
       upEl.textContent = updated ? ' · Last updated ' + updated : '';
       upEl.hidden = !updated;
-    }, function () { /* header and footer still work without the sheet */ }, true);
+    }, function () { /* header and footer still work without the sheet */ });
   }
 
   // A tab that could not load: its section is hidden; say so once, quietly, just above the footer.

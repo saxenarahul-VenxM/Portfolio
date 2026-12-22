@@ -905,7 +905,7 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 .load-note { color: var(--muted); padding-top: 8px; padding-bottom: 8px; text-transform: none; }
 
 /* ==========================================================
-   LOADING: skeleton placeholders and the "counting up" loader
+   LOADING: skeleton placeholders
    ========================================================== */
 /* Skeletons: calm grey shapes where content will appear, same size as the real thing (nothing jumps) */
 .skel { display: block; height: 12px; border-radius: 4px; background: var(--hover-strong); animation: skel-pulse 1.6s ease-in-out infinite; }
@@ -931,25 +931,7 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
 .skel.g-skel { height: auto; aspect-ratio: 4 / 3; border-radius: 4px; }
 @keyframes skel-pulse { 50% { opacity: .45; } }
 
-/* The loader: a large percentage in the middle of the content area, below the header. Nothing around it. */
-.loader {
-  position: fixed; inset: var(--header-h) 0 0 0; z-index: 15; display: grid; place-items: center;
-  pointer-events: none; transition: opacity .25s ease;
-}
-.loader.out { opacity: 0; }
-.loader-num {
-  font: 600 54px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--text); letter-spacing: -0.02em;
-  position: relative;
-}
-/* a soft fade in the page colour behind the number, with no edge, so text underneath doesn't show through */
-.loader-num::before {
-  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 320px; height: 220px; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, var(--page) 55%, color-mix(in srgb, var(--page) 70%, transparent) 75%, transparent);
-}
-.loader-num .pct { color: var(--accent); }
-.loader-num.still { font-size: 28px; }
-@media (max-width: 640px) { .loader-num { font-size: 40px; } .loader-num.still { font-size: 22px; } }
-@media (prefers-reduced-motion: reduce) { .skel, .skel-stat dt, .skel-stat dd { animation: none; } .loader { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .skel, .skel-stat dt, .skel-stat dd { animation: none; } }
 
 /* Gallery larger view: buttons show only a sign (✕ ← →); screen readers still hear Close / Previous / Next */
 .btn-sign, .btn-sign.btn-gold { /* gallery viewer: Close, Previous, Next as small round outline buttons */
@@ -1030,6 +1012,10 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
 .ab-head .pills { justify-content: center; max-width: 760px; animation: none; }
 .ab-head .ab-sub, .ab-head .pills { transition: opacity .35s ease, transform .35s ease; }
 .ab-head:not(.typed) .ab-sub, .ab-head:not(.typed) .pills { opacity: 0; transform: translateY(8px); } /* appear once the headline has typed */
+/* the profile links keep a line of their own; "Reach me" follows below */
+.pill-row { flex: 0 0 100%; display: flex; flex-wrap: wrap; justify-content: inherit; gap: inherit; }
+.pill-row:not(:has(> :not([hidden]))) { display: none; }
+@media (max-width: 360px) { .pill-row { gap: 6px; } .pill-row .pill { padding: 0 9px; font-size: 13px; } } /* smallest phones: still one line */
 .pill-cv { background: var(--accent); color: var(--on-accent); }
 .pill-cv:hover { background: var(--accent-hover); }
 .pill-dashed { background: transparent; border: 1.5px dashed var(--border); color: var(--text-2); cursor: pointer; }
@@ -1051,12 +1037,6 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
 #story .stats { margin: 24px 0 0; }
 #story .stats dt { font-size: clamp(22px, 2.4vw, 30px); }
 
-/* the loader on this page sits at the bottom centre, where the photo already fades into the page, so it never covers
-   the face or the names; a soft glow in the page colour around the digits keeps them readable (no box) */
-.page-about .loader { inset: auto 0 84px 0; height: auto; }
-.page-about .loader-num { font-size: 40px; text-shadow: 0 0 2px var(--page), 0 0 8px var(--page), 0 0 18px var(--page), 0 0 30px var(--page); }
-.page-about .loader-num::before { content: none; }
-
 /* desktop: the photo docks to the left and stays there while the page scrolls on the right */
 @media (min-width: 761px) {
   /* drawn in the centre before the script runs, exactly where the script starts it (nothing jumps) */
@@ -1074,7 +1054,6 @@ body:not(:has(.site-header)) { padding-top: var(--header-h); }
   .ab-name.ab-l { top: calc(var(--header-h) + 1.5vh); }
   .ab-name.ab-r { top: calc(var(--header-h) + 1.5vh + 30vw); }
   .ab-photo { height: 66vh; }
-  .page-about .loader-num { font-size: 32px; }
 }
 /* short windows and landscape phones: smaller names and headline so nothing overlaps */
 @media (max-height: 560px) {
