@@ -11,6 +11,10 @@ window.PREVIEWS = {
   "img": "assets/previews/almanac-woad-ten-vercel-app.jpg",
   "at": "2026-12-22"
  },
+ "https://rahulsaxena1104.substack.com/p/spicejet-an-airline-that-grew-faster": {
+  "img": "",
+  "at": "2026-12-22"
+ },
  "https://rahulsaxena1104.substack.com/p/jio-indias-biggest-ipo-and-the-financial": {
   "img": "https://substackcdn.com/image/fetch/$s_!XzdG!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F12afaffd-0546-434c-94ad-181b3a0cb929_1672x941.png",
   "at": "2026-12-22"
