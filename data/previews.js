@@ -11,6 +11,10 @@ window.PREVIEWS = {
   "img": "assets/previews/almanac-woad-ten-vercel-app.jpg",
   "at": "2026-12-22"
  },
+ "https://saxenarahul-venxm.github.io/sourav-tours-site/": {
+  "img": "assets/previews/saxenarahul-venxm-github-io-sourav-tours-site.jpg",
+  "at": "2026-12-22"
+ },
  "https://rahulsaxena1104.substack.com/p/spicejet-an-airline-that-grew-faster": {
   "img": "https://substackcdn.com/image/fetch/w_1200,h_675,c_fill,f_jpg,q_auto:good,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F629a83d0-0ff5-4a3f-b486-b6aad263448c_984x554.png",
   "at": "2026-12-22"
