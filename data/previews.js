@@ -67,6 +67,10 @@ window.PREVIEWS = {
   "img": "https://substackcdn.com/image/fetch/w_1200,h_675,c_fill,f_jpg,q_auto:good,g_auto/https://substack-post-media.s3.amazonaws.com/public/images/e936c7bf-8df3-4009-ab83-5cdab079aa3a_1024x1024.png",
   "at": "2026-12-22"
  },
+ "https://rahulsaxena1104.substack.com/p/muthoot-finance-ltd-a-secured-credit": {
+  "img": "https://substackcdn.com/image/fetch/w_1200,h_675,c_fill,f_jpg,q_auto:good,g_auto/https://substack-post-media.s3.amazonaws.com/public/images/37546f12-351f-4c32-be90-de241ce2fb7a_2048x2048.png",
+  "at": "2026-12-22"
+ },
  "https://rahulsaxena1104.substack.com/p/arman-financial-services-limited?r=4gb213&utm_campaign=post&utm_medium=web": {
   "img": "https://substackcdn.com/image/fetch/w_1200,h_675,c_fill,f_jpg,q_auto:good,g_auto/https://substack-post-media.s3.amazonaws.com/public/images/e316c37e-88c9-4fac-9a2f-efef7dd38ea1_940x788.png",
   "at": "2026-12-22"
