@@ -30,9 +30,9 @@ window.CONFIG = {
     Gallery: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSKFjqXjWGj0iNFoZgJjZn4poByoC3xEOxD5twkg5fwikY2FenYXD_1YChMNcWybA/pub?gid=469329136&single=true&output=csv'
   },
 
-  // Contact form endpoint from Formspree, e.g. 'https://formspree.io/f/xxxxxxx' (see DEPLOY.md step 6).
-  // Leave empty until then: the form will say it is not switched on yet.
-  CONTACT_FORM_URL: '',
+  // Where the Contact form sends messages: the same Google script as the comments (see DEPLOY.md step 6).
+  // A Formspree address works too. Leave empty to switch the form off: it then offers the visitor's email app.
+  CONTACT_FORM_URL: 'https://script.google.com/macros/s/AKfycbzv9Op-qQI10YKN4z5ETzGwELUAaoAT0Yuw94MAFzW7eQaTEfCw88hr0vOKEOpTwNMOFA/exec',
 
   // Comments on project pages: the web app address of the Google script in comments/Code.gs (see DEPLOY.md, "Comments").
   // Leave empty to switch comments off: the button and the section then stay hidden.

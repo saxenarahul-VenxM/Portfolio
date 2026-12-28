@@ -25,7 +25,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 | `js/about.js` | Runs the About scroll scene and fills the page from the About, Experience, Skills and Certificates tabs. Education comes from Experience rows with Type = Education. Sections with no rows hide themselves |
 | `js/gallery.js` | Fills the Gallery page from the Gallery tab |
 | `js/cards.js`, `js/avatars.js` | The swipeable cards with avatars, and the "What people say" section above the footer on every page, or above "Want the full story?" on Home (Testimonials tab, then comments marked `Everywhere`; an optional `Avatar` column picks the avatar) |
-| `js/comments.js`, `comments/` | Comments on project pages, and a copy of the Google script that saves them (`node comments/test.mjs` checks it) |
+| `js/comments.js`, `comments/` | Comments on project pages, and a copy of the Google script that saves them and the Contact page messages (`node comments/test.mjs` checks it) |
 | `js/contact.js` | Contact page: details from the About tab, form checks, sending, success and error messages |
 | `js/avatar.js` | Draws an illustrated avatar. Not used by any page at the moment (kept in case you want it back) |
 | `js/face.js` | The old "turn my head with the mouse" portrait. Not used by any page at the moment (kept in case you want it back) |
@@ -41,7 +41,7 @@ Your nine published links are already in `js/config.js` (in `portfolio-site.zip`
 2. File > Share > **Publish to web**. Pick one tab, choose **Comma-separated values (.csv)**, click **Publish**, and copy the link.
 3. Paste it between the quotes for that tab in `js/config.js` on GitHub.
 4. Make sure `USE_LOCAL_SAMPLE` is `false` there.
-   The same file holds `CONTACT_FORM_URL`, your free form endpoint (for example `https://formspree.io/f/xxxxxxx`). While it is empty, the Contact form tells visitors it is not switched on yet and offers their email app instead. See `DEPLOY.md` step 6.
+   The same file holds `CONTACT_FORM_URL`, the address the Contact form sends messages to (the comments script, see step 6 in `DEPLOY.md`). While it is empty, the Contact form tells visitors it is not switched on yet and offers their email app instead. See `DEPLOY.md` step 6.
 5. Reload the site. Changes in the sheet show up within about 5 minutes (Google caches the published file, and the site caches it for 5 minutes per browser tab).
 
 ## Colours and the light/dark switch

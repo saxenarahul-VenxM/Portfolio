@@ -3,15 +3,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-let rows, mails, mailFails;
+let rows, mails, mailFails, messages;
 const sheet = {
   getLastRow: () => rows.length,
   // Like Google: a leading apostrophe means "keep as text" and is not part of the value.
   appendRow: (r) => rows.push(Array.from(r, (v) => (typeof v === 'string' && v[0] === "'" ? v.slice(1) : v))),
   getDataRange: () => ({ getValues: () => rows })
 };
+const messageSheet = { getLastRow: () => messages.length, appendRow: (r) => messages.push(Array.from(r)) };
+const book = {
+  getSheets: () => (messages ? [sheet, messageSheet] : [sheet]),
+  getSheetByName: (n) => (n === 'Messages' && messages ? messageSheet : null),
+  insertSheet: (n, at) => { assert.deepEqual([n, at], ['Messages', 1]); messages = []; return messageSheet; },
+  getUrl: () => 'https://sheet'
+};
 const g = {
-  SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheets: () => [sheet], getUrl: () => 'https://sheet' }) },
+  SpreadsheetApp: { getActiveSpreadsheet: () => book },
   MailApp: { sendEmail: (m) => { if (mailFails) throw new Error('quota'); mails.push(m); } },
   Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.com' }) },
   Utilities: { formatDate: (d) => d.toISOString().slice(0, 10) },
@@ -20,8 +27,8 @@ const g = {
 };
 vm.runInNewContext(fs.readFileSync(new URL('./Code.gs', import.meta.url), 'utf8'), g);
 
-const reset = () => { rows = []; mails = []; mailFails = false; };
-const raw = (contents) => JSON.parse(g.doPost({ postData: { contents } }));
+const reset = () => { rows = []; messages = null; mails = []; mailFails = false; };
+const raw = (contents) => JSON.parse(g.doPost({ parameter: {}, postData: { contents } }));
 const good = { id: 'projects-a', project: 'A', name: 'Visitor', email: 'v@example.com', comment: 'Nice work' };
 const post = (c) => raw(JSON.stringify({ ...good, ...c }));
 const get = (id) => JSON.parse(g.doGet({ parameter: { id } })).comments;
@@ -89,5 +96,23 @@ reset();
 mailFails = true;
 assert.deepEqual(post({}), { ok: true });
 assert.equal(rows.length, 2);
+
+// A Contact page message: its own tab, an email that can be answered directly, never on the site.
+reset();
+const hello = { form: 'contact', name: 'Asha', email: 'asha@example.com', message: '=1+1\nSecond line' };
+const send = (m) => JSON.parse(g.doPost({ parameter: { ...hello, ...m }, postData: { contents: 'form=contact' } }));
+assert.deepEqual(send({}), { ok: true });
+assert.deepEqual(messages[0], ['Time', 'Name', 'Email', 'Message']);
+assert.deepEqual(messages[1].slice(1), ["'Asha", "'asha@example.com", "'=1+1\nSecond line"]);
+assert.equal(mails[0].replyTo, 'asha@example.com');
+assert.equal(rows.length, 0);
+send({ message: 'x'.repeat(2000) });
+assert.equal(messages.length, 3);
+for (const bad of [{ name: ' ' }, { email: '' }, { email: 'nope' }, { message: '' }, { message: 'x'.repeat(2001) }]) assert.deepEqual(send(bad), { ok: false }, JSON.stringify(bad).slice(0, 60));
+assert.deepEqual(send({ website: 'spam' }), { ok: true });
+assert.equal(messages.length, 3);
+mailFails = true;
+assert.deepEqual(send({}), { ok: true });
+assert.equal(messages.length, 4);
 
 console.log('comments/Code.gs: all checks passed');

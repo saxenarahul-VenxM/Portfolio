@@ -166,11 +166,13 @@
     var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
     fetch(formUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: name, email: email, message: message, _subject: 'Portfolio message from ' + name }),
+      headers: { 'Accept': 'application/json' },
+      body: new URLSearchParams({ form: 'contact', name: name, email: email, message: message }), // form data, not JSON: Google scripts refuse the check browsers make before JSON
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
-      if (!res.ok) throw new Error('Form service returned ' + res.status);
+      return res.json();
+    }).then(function (d) {
+      if (!d.ok) throw new Error('The message was refused');
       showSuccess(email);
     }).catch(function (err) {
       console.warn(err);

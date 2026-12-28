@@ -40,14 +40,13 @@ When a chat gives you changed files, upload only those (Add file > Upload files,
 
 The About page opens with a scroll scene using your photo from `assets/me.webp`. To change its headline, add the optional rows `Hero Line 1`, `Hero Line 2` and `Hero Subline` to the About tab (see "About page scroll design" in `README.md`).
 
-## 6. Connect the contact form (free, no code)
+## 6. The contact form
 
-1. Create a free account at [formspree.io](https://formspree.io) and create a new form.
-2. Copy the form's endpoint. It looks like `https://formspree.io/f/xxxxxxx`.
-3. Paste it between the quotes of `CONTACT_FORM_URL` in `js/config.js` and commit.
-4. On your live site, send yourself a test message from the Contact page and check it arrives. Formspree may ask you to confirm your email address the first time; look for its email in your inbox (and spam folder).
+Messages go to the same Google script as the comments. Each one is saved in the "Messages" tab of the private "Portfolio Comments" sheet and emailed to the Google account that owns the script; reply to that email to answer the visitor. Messages are never shown on the site.
 
-Check the free plan limits on Formspree's site. No password or key goes into the code: the endpoint address is the only setting.
+- **Address:** `CONTACT_FORM_URL` in `js/config.js` holds the script's web app address, the same as `COMMENTS_URL`.
+- **Too much spam:** make a form at [formspree.io](https://formspree.io), which has a spam filter, and paste its address there instead.
+- **Switch off:** make `CONTACT_FORM_URL` empty. The form then offers the visitor's email app.
 
 ## Comments on project pages
 
