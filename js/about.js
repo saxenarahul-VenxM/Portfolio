@@ -1,5 +1,5 @@
 /* About page: the opening scroll scene (big name, photo docking left, typed headline), section pills, story, experience, education,
-   skills, certificates (with a lightbox), testimonials, FAQ and the CV block. */
+   skills, certificates (with a lightbox), FAQ and the CV block. */
 (function () {
   var S = window.Sheet, esc = S.esc;
   var $ = function (id) { return document.getElementById(id); };
@@ -431,53 +431,14 @@
     if (e.key === 'Tab') { e.preventDefault(); $('lb-close').focus(); } // Close is the only control: keep focus inside
   });
 
-  /* ---------- 7. Testimonials ---------- */
-
-  function renderTestimonials(rows) {
-    rows = shown(rows).filter(function (r) { return r.Quote; }).sort(byOrder());
-    if (!rows.length) return hideSection('testimonials');
-    var cards = rows.map(function (r) {
-      var name = esc(r.Name || '');
-      var named = link(r.Link, name) || name;
-      var who = [r['Role / Relationship'], r.Organization].filter(Boolean).map(esc).join(', ');
-      return '<figure class="quote panel"><blockquote>' + paragraphs(r.Quote) + '</blockquote>' +
-        ((named || who) ? '<figcaption>' + (named ? '<strong>' + named + '</strong>' : '') + (who ? '<span>' + who + '</span>' : '') + '</figcaption>' : '') +
-        '</figure>';
-    }).join('');
-    $('testimonials').hidden = false;
-
-    // The quotes scroll from left to right without end. The track holds identical copies of the quotes:
-    // enough to cover even a wide screen, twice over, so the loop has no gap. Only the first copy is read
-    // by screen readers; the others are hidden from them and from the Tab key.
-    var box = $('quotes');
-    box.innerHTML = '<div class="quote-head"><button class="ticker-toggle quote-toggle" type="button" aria-label="Pause testimonials">Pause</button></div>' +
-      '<div class="quote-view"><div class="quote-track"><div class="quote-set">' + cards + '</div></div></div>';
-    var track = box.querySelector('.quote-track');
-    var setWidth = Math.max(1, track.firstChild.scrollWidth);
-    var copies = Math.max(1, Math.ceil(Math.max(window.screen.width, box.clientWidth) / setWidth)) * 2;
-    for (var i = 1; i < copies; i++) track.insertAdjacentHTML('beforeend', '<div class="quote-set" aria-hidden="true">' + cards + '</div>');
-    track.querySelectorAll('[aria-hidden="true"] a').forEach(function (a) { a.tabIndex = -1; });
-    track.style.setProperty('--quote-dur', Math.round(setWidth * copies / 2 / 35) + 's'); // about 35 pixels a second
-
-    var btn = box.querySelector('.quote-toggle');
-    if (btn.dataset.ready) return;
-    btn.dataset.ready = '1';
-    btn.addEventListener('click', function () {
-      var paused = box.classList.toggle('paused');
-      btn.textContent = paused ? 'Play' : 'Pause';
-      btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' testimonials');
-    });
-  }
-
   /* ---------- load everything ---------- */
 
-  S.watch(['About', 'Experience', 'Skills', 'Certificates', 'Testimonials'], function (d) {
+  S.watch(['About', 'Experience', 'Skills', 'Certificates'], function (d) {
     var about = S.aboutMap(d.About);
     renderAbout(about);
     renderExperience(d.Experience, about.Education);
     renderSkills(d.Skills);
     renderCertificates(d.Certificates);
-    renderTestimonials(d.Testimonials);
     syncToc();
     UI.reveal();
   }, function (err) {

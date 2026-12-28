@@ -32,12 +32,7 @@
     <!-- Approved comments, and the form for a new one. js/comments.js fills the list and moves the form under the key facts. -->
     <section id="comments" class="section" aria-labelledby="comments-title" hidden>
       <div class="section-head"><h2 id="comments-title">Comments</h2></div>
-      <div class="comment-stack">
-        <button id="cs-prev" class="btn btn-gold btn-sign" type="button" aria-label="Previous comment" title="Previous"><span aria-hidden="true">←</span></button>
-        <ul id="comments-list" class="comments-list"></ul>
-        <button id="cs-next" class="btn btn-gold btn-sign" type="button" aria-label="Next comment" title="Next"><span aria-hidden="true">→</span></button>
-        <p id="cs-count" class="label" aria-live="polite"></p>
-      </div>
+      <div id="comments-list"></div>
     </section>
     <section id="comment-box" class="comment-box" aria-labelledby="comment-box-title" hidden>
       <form id="comment-form" novalidate>
@@ -66,7 +61,7 @@
         </div>
         <button id="c-send" class="btn btn-gold" type="submit">Post comment</button>
         <p id="c-notice" class="form-notice is-error" aria-live="polite"></p>
-        <p class="privacy-note">Your name and comment may be shown publicly on this page.</p>
+        <p class="privacy-note">Your name and comment may be shown publicly on this site.</p>
       </form>
       <p id="c-done" class="comment-done" tabindex="-1" hidden>Thank you. I have received your comment, and it may be shown here soon.</p>
     </section>
@@ -87,6 +82,7 @@
 <script src="js/sheet.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/avatars.js"></script>
+<script src="js/cards.js"></script>
 <script src="js/comments.js"></script>
 <script src="js/project.js"></script>
 </body>

@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 |---|---|
 | `index.html` | Home page: headline with your newest item beside it, latest work by date, research-calls ticker, featured work, one section per kind of work (Research, Models, Articles, Dashboards, Other; empty kinds hide), About teaser, then a full disclaimer (academic work, not investment advice) above the footer |
 | `projects.html`, `project.html` | All work, and one page per item |
-| `about.html` | About page: opens with a scroll scene (your big name behind your photo; as you scroll, the photo docks to the left and the headline appears), then your story, experience, education, skills, certificates and testimonials on the right (one column on phones). See "About page scroll design" below |
+| `about.html` | About page: opens with a scroll scene (your big name behind your photo; as you scroll, the photo docks to the left and the headline appears), then your story, experience, education, skills and certificates on the right (one column on phones). See "About page scroll design" below |
 | `gallery.html` | Gallery page: a big photo slideshow at the top (slides from left to right every few seconds; left/right arrow buttons; pauses on hover and has a Pause button), then filters and photos and clips grouped by event (newest first), with a larger view and Previous/Next |
 | `contact.html` | Contact page: your details and a message form |
 | `404.html` | Shown by GitHub Pages for addresses that don't exist |
@@ -22,9 +22,10 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 | `js/home.js` | Fills the Home page from the sheet |
 | `js/projects.js` | Projects page: filter chips, search, sort, "Show more", shareable links like `projects.html?type=research&q=pharma` |
 | `js/project.js` | Detail page (`project.html?type=...&id=...`): facts, call block, link buttons, sections and "More work" |
-| `js/about.js` | Runs the About scroll scene and fills the page from the About, Experience, Skills, Certificates and Testimonials tabs. Education comes from Experience rows with Type = Education. Sections with no rows hide themselves |
+| `js/about.js` | Runs the About scroll scene and fills the page from the About, Experience, Skills and Certificates tabs. Education comes from Experience rows with Type = Education. Sections with no rows hide themselves |
 | `js/gallery.js` | Fills the Gallery page from the Gallery tab |
-| `js/comments.js`, `js/avatars.js`, `comments/` | Comments on project pages, their avatars, and a copy of the Google script that saves them (`node comments/test.mjs` checks it) |
+| `js/cards.js`, `js/avatars.js` | The swipeable cards with avatars, and the "What people say" section above the footer on every page, or above "Want the full story?" on Home (Testimonials tab, then comments marked `Everywhere`; an optional `Avatar` column picks the avatar) |
+| `js/comments.js`, `comments/` | Comments on project pages, and a copy of the Google script that saves them (`node comments/test.mjs` checks it) |
 | `js/contact.js` | Contact page: details from the About tab, form checks, sending, success and error messages |
 | `js/avatar.js` | Draws an illustrated avatar. Not used by any page at the moment (kept in case you want it back) |
 | `js/face.js` | The old "turn my head with the mouse" portrait. Not used by any page at the moment (kept in case you want it back) |

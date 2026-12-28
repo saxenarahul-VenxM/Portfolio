@@ -1,4 +1,4 @@
-/* Avatars for the comment cards. Rahul picks one by name in the "Avatar" column of the comments sheet.
+/* Avatars for the comment and testimonial cards. Rahul picks one by name in the "Avatar" column of the sheet.
    avatarSvg(name) gives its drawing; an empty or unknown name gives the plain grey one. */
 (function () {
   function path(d, fill) { return '<path d="' + d + '" fill="' + fill + '"/>'; }

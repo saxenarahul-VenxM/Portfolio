@@ -26,19 +26,21 @@ function doPost(e) {
       to: Session.getEffectiveUser().getEmail(),
       subject: 'New comment on ' + c.project,
       body: 'Name: ' + c.name + '\nEmail: ' + (c.email || 'Not given') + '\n\n' + c.comment +
-        '\n\nTo show it on the site, set Show to Yes:\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+        '\n\nTo show it on the site, set Show to Yes (project page only) or Everywhere (every page):\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
     });
   } catch (err) { console.error(err); } // the comment is already saved
   return answer({ ok: true });
 }
 
-// The site asks for one project's comments: approved ones only, newest first, never the email.
+// The site asks for one project's comments (Show is Yes or Everywhere) or, without an id, for the ones
+// that go on every page (Show is Everywhere). Newest first, never the email.
 function doGet(e) {
   var id = e.parameter.id;
   var list = commentsSheet().getDataRange().getValues().slice(1).filter(function (r) {
-    return id && String(r[2]) === id && String(r[6]).trim().toLowerCase() === 'yes';
+    var show = String(r[6]).trim().toLowerCase();
+    return show === 'everywhere' ? !id || String(r[2]) === id : show === 'yes' && String(r[2]) === id;
   }).reverse().map(function (r) {
-    return { name: String(r[3]), date: Utilities.formatDate(new Date(r[0]), 'Asia/Kolkata', 'yyyy-MM-dd'), comment: String(r[5]), avatar: String(r[7] || '') };
+    return { id: String(r[2]), project: String(r[1]), name: String(r[3]), date: Utilities.formatDate(new Date(r[0]), 'Asia/Kolkata', 'yyyy-MM-dd'), comment: String(r[5]), avatar: String(r[7] || '') };
   });
   return answer({ comments: list });
 }

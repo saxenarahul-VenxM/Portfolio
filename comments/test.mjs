@@ -42,11 +42,20 @@ rows[2][6] = 'Yes';
 rows[2][7] = 'Beard';
 rows[2][0] = new Date('2026-12-02T10:00:00Z');
 assert.deepEqual(get('projects-a'), [
-  { name: 'Second', date: '2026-12-02', comment: 'Later', avatar: 'Beard' },
-  { name: 'Visitor', date: '2026-12-01', comment: 'Nice work', avatar: '' }
+  { id: 'projects-a', project: 'A', name: 'Second', date: '2026-12-02', comment: 'Later', avatar: 'Beard' },
+  { id: 'projects-a', project: 'A', name: 'Visitor', date: '2026-12-01', comment: 'Nice work', avatar: '' }
 ]);
 assert.deepEqual(get('projects-b'), []);
 assert.deepEqual(get(undefined), []);
+
+// Everywhere: on its own project page and in the list for every page, but not on another project's page.
+post({ id: 'projects-b', project: 'B', name: 'Third' });
+rows[3][6] = 'Everywhere';
+const names = (id) => get(id).map((c) => c.name);
+assert.deepEqual(names('projects-a'), ['Second', 'Visitor']);
+assert.deepEqual(names('projects-b'), ['Third']);
+assert.deepEqual(names(undefined), ['Third']);
+assert.equal(JSON.stringify(get(undefined)).includes('@'), false);
 
 // Refused: nothing is saved.
 reset();

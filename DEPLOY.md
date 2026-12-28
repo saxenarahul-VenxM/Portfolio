@@ -53,7 +53,7 @@ Check the free plan limits on Formspree's site. No password or key goes into the
 
 Comments are saved in a private Google Sheet called "Portfolio Comments". Never publish or share it: it holds visitors' emails.
 
-- **Approve:** you get an email for each new comment. Set `Show` to `Yes` in its row, and refresh the project page. `No` hides it again.
+- **Approve:** you get an email for each new comment. Set `Show` in its row, and refresh the site. `Yes` shows it on that project's page only, `Everywhere` also shows it in "What people say" on every page, `No` hides it again.
 - **Avatar:** pick one in the `Avatar` column: Short hair, Long hair, Beard, Bun, Curly hair, Glasses, Turban or Headscarf. Empty shows a plain grey one.
 - **If you rename a project:** its comments stay with the old name. In the comments sheet, change `Project ID` in those rows to the new ID (the part after `id=` in the project page's address).
 - **Set up again from scratch:** make a blank Google Sheet, open Extensions > Apps Script, paste `comments/Code.gs`, then Deploy > New deployment > Web app, with "Execute as: Me" and "Who has access: Anyone". Paste the web app address into `COMMENTS_URL` in `js/config.js`.
