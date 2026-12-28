@@ -46,8 +46,9 @@
         (call ? '<dl class="call-block">' + call + '</dl><p class="label call-note">Academic work, not investment advice.</p>' : '');
     }
     if (item.tab === 'Projects') {
-      var tools = chips(r['Tools Used']);
+      var tools = chips(r['Tools Used']), tags = chips(r.Tags);
       return '<dl>' + fact('Category', esc(r.Category)) + fact('My role', esc(r['My Role'])) +
+        fact('Tags', tags && '<ul class="tags">' + tags + '</ul>') +
         fact('Tools used', tools && '<ul class="tags">' + tools + '</ul>') + fact('Date', date) + '</dl>';
     }
     var mins = S.num(r['Read Time (min)']);
@@ -66,6 +67,7 @@
     var buttons = item.tab === 'Research' ? button(r['Report Link'], 'Read report', true) + button(r['Model Link'], 'Open model')
       : item.tab === 'Projects' ? button(r.Link, 'Open project', true)
       : button(r.Link, 'Read on ' + (r.Platform || 'the web'), true) + button(r['PDF Link'], 'Download PDF');
+    if (Comments.on) buttons += button('#comment-form', 'Leave a comment');
     var url = /^https?:/i.test(S.safeUrl(r.Link)) ? S.safeUrl(r.Link) : '', pic = item.img && '<img src="' + esc(item.img) + '" alt="Preview of ' + esc(item.title) + '">';
     // The picture sits in a browser window that opens the project; without a link it is a plain figure.
     var preview = !pic ? '' : url
@@ -74,7 +76,6 @@
     var sections = SECTIONS[item.tab].filter(function (s) { return r[s[0]]; }).map(function (s) {
       return '<section class="prose"><h2>' + s[1] + '</h2>' + paragraphs(r[s[0]]) + '</section>';
     }).join('');
-    var tags = item.tab === 'Projects' ? chips(r.Tags) : '';
 
     $('detail').innerHTML =
       '<header class="detail-head">' +
@@ -88,7 +89,6 @@
         '<aside class="panel facts" aria-label="Key facts">' + factsPanel(item) + '</aside>' +
         '<div class="detail-main">' +
           preview + sections +
-          (tags ? '<section class="prose"><h2>Tags</h2><ul class="tags">' + tags + '</ul></section>' : '') +
         '</div>' +
       '</div>';
 
@@ -132,7 +132,10 @@
     var items = S.workItems(d);
     var item = items.filter(function (i) { return i.id === id && i.tab.toLowerCase() === type; })[0];
     if (!item) return notFound();
+    var active = document.activeElement; // the comment form moves with a redraw: keep the cursor in it
     render(item);
+    Comments.start(item);
+    if (active !== document.activeElement) active.focus({ preventScroll: true });
     renderMore(items, item);
     UI.reveal();
   }, function (err) {

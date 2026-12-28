@@ -1,0 +1,63 @@
+/**
+ * Project comments. This runs in Google, inside the private comments sheet (Extensions > Apps Script).
+ * The copy in this repo is for reference: after changing it, paste it there and deploy a new version (DEPLOY.md, "Comments").
+ * The line below limits the script to this one sheet.
+ * @OnlyCurrentDoc
+ */
+var HEADINGS = ['Time', 'Project', 'Project ID', 'Name', 'Email', 'Comment', 'Show', 'Avatar'];
+var MAX = { id: 300, project: 300, name: 60, email: 254, comment: 1000 };
+
+// The site sends a comment: check it, save it as hidden, email the owner.
+// shortcut: no limit on how many comments one visitor sends, add one if spam gets past the hidden field
+function doPost(e) {
+  var c;
+  try { c = JSON.parse(e.postData.contents); } catch (err) { return answer({ ok: false }); }
+  if (c && c.website) return answer({ ok: true }); // hidden field filled in: a spam bot
+  c = check(c);
+  if (!c) return answer({ ok: false });
+
+  var sheet = commentsSheet();
+  if (!sheet.getLastRow()) sheet.appendRow(HEADINGS);
+  // The apostrophe makes Sheets keep a cell as text, so "=..." cannot run as a formula.
+  sheet.appendRow([new Date()].concat([c.project, c.id, c.name, c.email, c.comment].map(function (v) { return v && "'" + v; }), 'No'));
+
+  try {
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      subject: 'New comment on ' + c.project,
+      body: 'Name: ' + c.name + '\nEmail: ' + (c.email || 'Not given') + '\n\n' + c.comment +
+        '\n\nTo show it on the site, set Show to Yes:\n' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    });
+  } catch (err) { console.error(err); } // the comment is already saved
+  return answer({ ok: true });
+}
+
+// The site asks for one project's comments: approved ones only, newest first, never the email.
+function doGet(e) {
+  var id = e.parameter.id;
+  var list = commentsSheet().getDataRange().getValues().slice(1).filter(function (r) {
+    return id && String(r[2]) === id && String(r[6]).trim().toLowerCase() === 'yes';
+  }).reverse().map(function (r) {
+    return { name: String(r[3]), date: Utilities.formatDate(new Date(r[0]), 'Asia/Kolkata', 'yyyy-MM-dd'), comment: String(r[5]), avatar: String(r[7] || '') };
+  });
+  return answer({ comments: list });
+}
+
+// Trimmed values, or null if anything is missing, too long or not text.
+function check(c) {
+  if (!c) return null;
+  var out = {};
+  for (var key in MAX) {
+    var v = c[key] == null ? '' : c[key];
+    if (typeof v !== 'string') return null;
+    v = v.trim();
+    if (key !== 'comment') v = v.replace(/\s+/g, ' ');
+    if (v.length > MAX[key] || (!v && key !== 'email')) return null;
+    out[key] = v;
+  }
+  return !out.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email) ? out : null;
+}
+
+function commentsSheet() { return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]; }
+
+function answer(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

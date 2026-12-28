@@ -29,6 +29,48 @@
     <a class="text-link back-link" href="projects.html">← All projects</a>
     <article id="detail" class="detail"><div class="skel-detail" aria-hidden="true"><span class="skel w30"></span><span class="skel t w80" style="height:40px"></span><span class="skel skel-line w95"></span><span class="skel skel-line w95"></span><span class="skel skel-line w60"></span></div></article>
 
+    <!-- Approved comments, and the form for a new one. js/comments.js fills the list and moves the form under the key facts. -->
+    <section id="comments" class="section" aria-labelledby="comments-title" hidden>
+      <div class="section-head"><h2 id="comments-title">Comments</h2></div>
+      <div class="comment-stack">
+        <button id="cs-prev" class="btn btn-gold btn-sign" type="button" aria-label="Previous comment" title="Previous"><span aria-hidden="true">←</span></button>
+        <ul id="comments-list" class="comments-list"></ul>
+        <button id="cs-next" class="btn btn-gold btn-sign" type="button" aria-label="Next comment" title="Next"><span aria-hidden="true">→</span></button>
+        <p id="cs-count" class="label" aria-live="polite"></p>
+      </div>
+    </section>
+    <section id="comment-box" class="comment-box" aria-labelledby="comment-box-title" hidden>
+      <form id="comment-form" novalidate>
+        <h2 id="comment-box-title">What did you think of this project?</h2>
+        <div class="field">
+          <label for="c-comment">Your comment</label>
+          <textarea id="c-comment" rows="4" maxlength="1000" required aria-describedby="c-comment-error"></textarea>
+          <p id="c-comment-error" class="field-error" hidden></p>
+        </div>
+        <div class="comment-who">
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" type="text" maxlength="60" autocomplete="name" required aria-describedby="c-name-error">
+            <p id="c-name-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c-email">Your email <span class="optional">(optional, never shown)</span></label>
+            <input id="c-email" type="email" maxlength="254" autocomplete="email" aria-describedby="c-email-error">
+            <p id="c-email-error" class="field-error" hidden></p>
+          </div>
+        </div>
+        <!-- Honeypot: hidden from people, filled in only by spam bots -->
+        <div class="hp" aria-hidden="true">
+          <label for="c-website">Website</label>
+          <input id="c-website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button id="c-send" class="btn btn-gold" type="submit">Post comment</button>
+        <p id="c-notice" class="form-notice is-error" aria-live="polite"></p>
+        <p class="privacy-note">Your name and comment may be shown publicly on this page.</p>
+      </form>
+      <p id="c-done" class="comment-done" tabindex="-1" hidden>Thank you. I have received your comment, and it may be shown here soon.</p>
+    </section>
+
     <section id="more" class="section" aria-labelledby="more-title" hidden>
       <div class="section-head">
         <h2 id="more-title">More work</h2>
@@ -44,6 +86,8 @@
 <script src="data/previews.js"></script>
 <script src="js/sheet.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/comments.js"></script>
 <script src="js/project.js"></script>
 </body>
 </html>

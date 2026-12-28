@@ -34,6 +34,10 @@ window.CONFIG = {
   // Leave empty until then: the form will say it is not switched on yet.
   CONTACT_FORM_URL: '',
 
+  // Comments on project pages: the web app address of the Google script in comments/Code.gs (see DEPLOY.md, "Comments").
+  // Leave empty to switch comments off: the button and the section then stay hidden.
+  COMMENTS_URL: 'https://script.google.com/macros/s/AKfycbzv9Op-qQI10YKN4z5ETzGwELUAaoAT0Yuw94MAFzW7eQaTEfCw88hr0vOKEOpTwNMOFA/exec',
+
   // Your portrait on the About page, moving with the visitor's mouse.
   //   mode: 'photo'   = your cut-out photo (transparent background) tilts in 3D toward the cursor.
   //                     Put the file in assets/ and set photo below. A .png with the same name is used if the .webp fails.

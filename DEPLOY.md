@@ -49,6 +49,17 @@ The About page opens with a scroll scene using your photo from `assets/me.webp`.
 
 Check the free plan limits on Formspree's site. No password or key goes into the code: the endpoint address is the only setting.
 
+## Comments on project pages
+
+Comments are saved in a private Google Sheet called "Portfolio Comments". Never publish or share it: it holds visitors' emails.
+
+- **Approve:** you get an email for each new comment. Set `Show` to `Yes` in its row, and refresh the project page. `No` hides it again.
+- **Avatar:** pick one in the `Avatar` column: Short hair, Long hair, Beard, Bun, Curly hair, Glasses, Turban or Headscarf. Empty shows a plain grey one.
+- **If you rename a project:** its comments stay with the old name. In the comments sheet, change `Project ID` in those rows to the new ID (the part after `id=` in the project page's address).
+- **Set up again from scratch:** make a blank Google Sheet, open Extensions > Apps Script, paste `comments/Code.gs`, then Deploy > New deployment > Web app, with "Execute as: Me" and "Who has access: Anyone". Paste the web app address into `COMMENTS_URL` in `js/config.js`.
+- **After changing the script:** Deploy > Manage deployments > Edit > Version: New version. The address stays the same.
+- **Switch off:** make `COMMENTS_URL` empty.
+
 ## 7. Adding new work later (the everyday routine)
 
 1. Upload the file (PDF, Excel model, image) to Google Drive and share it as **Anyone with the link**.

@@ -24,6 +24,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 | `js/project.js` | Detail page (`project.html?type=...&id=...`): facts, call block, link buttons, sections and "More work" |
 | `js/about.js` | Runs the About scroll scene and fills the page from the About, Experience, Skills, Certificates and Testimonials tabs. Education comes from Experience rows with Type = Education. Sections with no rows hide themselves |
 | `js/gallery.js` | Fills the Gallery page from the Gallery tab |
+| `js/comments.js`, `js/avatars.js`, `comments/` | Comments on project pages, their avatars, and a copy of the Google script that saves them (`node comments/test.mjs` checks it) |
 | `js/contact.js` | Contact page: details from the About tab, form checks, sending, success and error messages |
 | `js/avatar.js` | Draws an illustrated avatar. Not used by any page at the moment (kept in case you want it back) |
 | `js/face.js` | The old "turn my head with the mouse" portrait. Not used by any page at the moment (kept in case you want it back) |
